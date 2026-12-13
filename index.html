@@ -1237,7 +1237,7 @@ function downloadFormat(format, item, downloadKey, opts) {
     if (!opts.quiet) state.notice = t("فتحنا الفيديو مباشرة: اضغط مطوّلًا عليه واختر «حفظ» أو شاركه إلى ملفاتك.");
     return true;
   }).then(function (ok) {
-    state.downloadingId = null; state.progress = null;
+        if (ok) { window.goatcounter && window.goatcounter.count({path: 'download', title: 'Download', event: true}); }    state.downloadingId = null; state.progress = null;
     renderDynamic();
     return ok;
   });
@@ -2009,5 +2009,6 @@ $("submitBtn").addEventListener("click", submitSingle);
 renderAll();
 ensureDict(state.lang).then(renderAll);
 </script>
+<script data-goatcounter="https://ebrahim-downloader.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
