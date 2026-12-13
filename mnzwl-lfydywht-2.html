@@ -1,0 +1,2013 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="نزّل فيديوهات فيسبوك وسناب شات وتيك توك بجودة عالية وبدون علامة مائية لتيك توك. Download Facebook, Snapchat and TikTok videos in HD, no watermark for TikTok." />
+<link rel="icon" href="data:," />
+<title>منزّل الفيديوهات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f2fb; --surface:#ffffff; --surface-2:#ece8f8; --text:#17132b; --dim:#5d5878;
+  --border:#ddd6f2; --accent:#7c3aed; --pink:#fe2c55; --fb:#1877f2; --snap:#fffc00;
+  --ok:#059669; --danger:#dc2626; --amber:#f59e0b;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#08070f; --surface:#14121f; --surface-2:#1d1930; --text:#f4f2ff; --dim:#a7a3c0;
+    --border:#2b2547; --accent:#8b5cf6; --danger:#f87171; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Cairo","Noto Sans",system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Tamil","Noto Sans Thai","Noto Sans SC","Noto Sans JP","Noto Sans KR",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+button:disabled{cursor:default}
+a{color:inherit;text-decoration:none}
+main{max-width:48rem;margin:0 auto;padding:0 1rem 4rem}
+svg.ic{flex-shrink:0}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.5rem;padding-top:1rem}
+.lang-btn{display:flex;align-items:center;gap:.5rem;border:1px solid var(--border);background:var(--surface);
+  border-radius:999px;padding:.55rem .95rem;font-size:.9rem;font-weight:800;min-height:2.5rem;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lang-btn .ic{color:var(--accent)}
+.lang-status{font-size:.78rem;font-weight:700;color:var(--dim)}
+.lang-status.err{color:var(--danger)}
+.hero{padding-top:2rem;text-align:center}
+@media(min-width:640px){.hero{padding-top:3rem}}
+.hero-icons{margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.hero-icons span{display:flex;align-items:center;justify-content:center;border-radius:1rem;width:2.75rem;height:2.75rem}
+.hero-icons .big{width:3rem;height:3rem;background:var(--accent);color:#fff}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.floaty{animation:floaty 3.2s ease-in-out infinite}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(139,92,246,.45)}70%{box-shadow:0 0 0 14px rgba(139,92,246,0)}100%{box-shadow:0 0 0 0 rgba(139,92,246,0)}}
+.pulse-ring{animation:pulse-ring 1.8s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite}
+@media (prefers-reduced-motion:reduce){.floaty,.pulse-ring{animation:none}html{scroll-behavior:auto}}
+h1{font-size:2.4rem;font-weight:900;line-height:1.25;margin:0}
+@media(min-width:640px){h1{font-size:3rem}}
+h1 .accent{display:block;color:var(--accent)}
+.hero p{margin:.8rem auto 0;max-width:36rem;font-size:1.05rem;font-weight:600;color:var(--dim);line-height:1.7}
+.card{margin-top:1.75rem;border-radius:28px;border:1px solid var(--border);background:var(--surface);
+  padding:1rem;box-shadow:0 18px 40px rgba(20,10,60,.12)}
+@media(min-width:640px){.card{padding:1.5rem}}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem}
+.mode-btn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .5rem;border-radius:1rem;
+  padding:.8rem .5rem;font-size:1rem;font-weight:800;background:var(--surface-2);color:var(--dim);min-height:3rem}
+.mode-btn[aria-pressed="true"]{background:var(--accent);color:#fff}
+.premium-badge{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;background:#fbbf24;
+  color:#451a03;padding:.1rem .55rem;font-size:.72rem;font-weight:900}
+.platform-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.platform-btn{flex:1 1 30%;display:flex;align-items:center;justify-content:center;gap:.5rem;border-radius:1rem;
+  padding:.8rem .6rem;font-size:1rem;font-weight:800;background:var(--surface-2);color:var(--dim);min-height:3rem;min-width:6.5rem}
+.field-label{display:block;margin-top:1.25rem;font-size:.9rem;font-weight:800}
+.detected{margin-inline-start:.5rem;border-radius:999px;background:var(--surface-2);padding:.12rem .6rem;
+  font-size:.75rem;font-weight:700;color:var(--accent)}
+.input-row{margin-top:.5rem;display:flex;align-items:stretch;gap:.5rem}
+.url-input{flex:1;min-width:0;border-radius:1rem;border:2px solid var(--border);background:var(--bg);
+  padding:.85rem 1rem;font-size:1rem;font-weight:600;outline:none;text-align:left}
+.url-input:focus,.batch-input:focus,.code-input:focus,.lang-search:focus{border-color:var(--accent)}
+.url-input::placeholder,.batch-input::placeholder{color:var(--dim)}
+.icon-btn{display:flex;width:3rem;align-items:center;justify-content:center;border-radius:1rem;background:var(--surface-2);color:var(--dim);min-height:3rem}
+.paste-btn{display:flex;align-items:center;gap:.4rem;border-radius:1rem;background:var(--surface-2);
+  padding:0 1rem;font-size:1rem;font-weight:800;color:var(--accent);min-height:3rem}
+.hint{margin:.5rem 0 0;font-size:.9rem;font-weight:600;color:var(--dim)}
+.primary-btn{margin-top:1rem;display:flex;width:100%;align-items:center;justify-content:center;gap:.5rem;
+  border-radius:1rem;background:var(--accent);padding:1rem 1.5rem;font-size:1.25rem;font-weight:900;color:#fff;min-height:3.6rem}
+.primary-btn:disabled{opacity:.7}
+.free-count{margin:.6rem 0 0;text-align:center;font-size:.9rem;font-weight:700;color:var(--dim)}
+.notice{margin-top:.8rem;border-radius:1rem;background:var(--surface-2);padding:.8rem 1rem;text-align:center;font-size:.9rem;font-weight:700;line-height:1.7}
+.batch-input{margin-top:.5rem;width:100%;border-radius:1rem;border:2px solid var(--border);background:var(--bg);
+  padding:.8rem 1rem;font-size:.9rem;font-weight:600;outline:none;text-align:left;resize:vertical}
+.row-btns{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.soft-btn{display:flex;align-items:center;gap:.4rem;border-radius:1rem;background:var(--surface-2);
+  padding:.7rem 1rem;font-weight:800;color:var(--accent);min-height:2.9rem}
+.soft-btn.dim{color:var(--dim)}
+.locked-box{border-radius:1.5rem;background:var(--surface-2);padding:1.25rem 1rem;text-align:center}
+.locked-box .lock-ic{margin:0 auto;display:flex;height:3.5rem;width:3.5rem;align-items:center;justify-content:center;border-radius:1rem;background:var(--accent);color:#fff}
+.locked-box h2{margin:.8rem 0 0;font-size:1.25rem;font-weight:900}
+.locked-box p{margin:.3rem auto 0;max-width:28rem;font-weight:600;color:var(--dim);line-height:1.7}
+.result-card{margin-top:1.5rem;overflow:hidden;border-radius:28px;border:1px solid var(--border);background:var(--surface);
+  box-shadow:0 18px 40px rgba(20,10,60,.12);scroll-margin-top:1rem}
+.result-card video{display:block;margin:0 auto;max-height:420px;width:100%;background:#000;object-fit:contain}
+.result-body{padding:1rem}
+@media(min-width:640px){.result-body{padding:1.5rem}}
+.result-head{display:flex;align-items:flex-start;gap:.8rem}
+.plat-chip{margin-top:.1rem;display:flex;height:2.5rem;width:2.5rem;flex-shrink:0;align-items:center;justify-content:center;border-radius:.8rem}
+.result-head h2{margin:0;font-size:1.12rem;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
+.result-meta{margin:.25rem 0 0;font-size:.9rem;font-weight:600;color:var(--dim)}
+.format-list{margin-top:1rem;display:flex;flex-direction:column;gap:.65rem}
+.format-btn{position:relative;width:100%;overflow:hidden;border-radius:1rem;padding:.9rem 1rem;text-align:start;
+  font-weight:800;background:var(--surface-2);color:var(--text);min-height:3.4rem}
+.format-btn.first{background:var(--accent);color:#fff}
+.format-btn:disabled{opacity:.85}
+.format-btn .progress{position:absolute;inset-block:0;inset-inline-start:0;background:rgba(255,255,255,.28);transition:width .2s}
+.format-btn .inner{position:relative;display:flex;align-items:center;gap:.65rem}
+.format-btn .label{flex:1;line-height:1.5}
+.format-btn .note{display:block;font-size:.78rem;font-weight:700;color:var(--dim)}
+.format-btn.first .note{color:rgba(255,255,255,.85)}
+.format-btn .size{font-size:.9rem;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.extra-grid{margin-top:.8rem;display:grid;grid-template-columns:1fr;gap:.5rem}
+@media(min-width:640px){.extra-grid{grid-template-columns:repeat(3,1fr)}}
+.extra-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;border-radius:1rem;
+  border:2px solid rgba(251,191,36,.7);background:rgba(251,191,36,.1);padding:.65rem .8rem;font-size:.9rem;font-weight:800;min-height:2.9rem;text-align:center}
+.extra-btn:disabled{opacity:.6}
+.extra-btn .crown{color:var(--amber)}
+.link-row{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.link-btn{flex:1 1 30%;display:flex;align-items:center;justify-content:center;gap:.4rem;border-radius:1rem;
+  background:var(--surface-2);padding:.65rem .8rem;font-size:.9rem;font-weight:800;min-height:2.9rem;text-align:center;min-width:8rem}
+.rights{margin:.8rem 0 0;display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;color:var(--dim)}
+.batch-section{margin-top:1.5rem;scroll-margin-top:1rem}
+.batch-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.batch-head h2,.section-title{display:flex;align-items:center;gap:.5rem;font-size:1.5rem;font-weight:900;margin:0}
+.batch-head h2 .ic,.section-title .ic{color:var(--accent)}
+.download-all{display:flex;align-items:center;gap:.5rem;border-radius:1rem;background:var(--accent);
+  padding:.65rem 1rem;font-weight:900;color:#fff;min-height:2.9rem}
+.download-all:disabled{opacity:.6}
+.batch-list{margin:1rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.batch-item{border-radius:1.5rem;border:1px solid var(--border);background:var(--surface);padding:1rem}
+.batch-item .head{display:flex;align-items:flex-start;gap:.8rem}
+.batch-item img.thumb{height:4rem;width:3rem;flex-shrink:0;border-radius:.8rem;object-fit:cover;background:var(--surface-2)}
+.batch-item .title{font-weight:800;line-height:1.55;overflow-wrap:anywhere}
+.batch-item .meta{margin-top:.15rem;font-size:.78rem;font-weight:700;color:var(--dim)}
+.batch-item .error{margin-top:.25rem;font-size:.9rem;font-weight:600;color:var(--danger);line-height:1.6}
+.batch-extra{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.batch-extra .link-btn{min-width:7rem}
+.ad-slot{margin-top:2rem;border-radius:1.5rem;border:1px dashed var(--border);background:var(--surface);padding:.9rem 1rem}
+.ad-slot .ad-label{margin:0;display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:900;color:var(--dim)}
+.ad-slot .ad-body{margin-top:.3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.ad-slot .ad-text{font-weight:800;line-height:1.6}
+.ad-btn{display:flex;align-items:center;gap:.4rem;border-radius:.8rem;background:var(--accent);padding:.55rem .8rem;font-size:.9rem;font-weight:900;color:#fff;min-height:2.6rem}
+.steps{margin-top:2.5rem}
+.steps h2{text-align:center;font-size:1.5rem;font-weight:900;margin:0}
+.steps ol{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:.8rem}
+@media(min-width:640px){.steps ol{grid-template-columns:repeat(3,1fr)}}
+.steps li{border-radius:1.5rem;border:1px solid var(--border);background:var(--surface);padding:1rem;text-align:center}
+.steps .step-ic{margin:0 auto;display:flex;height:3rem;width:3rem;align-items:center;justify-content:center;border-radius:1rem;background:var(--surface-2);color:var(--accent)}
+.steps .step-n{margin:.5rem 0 0;font-size:.78rem;font-weight:900;color:var(--accent)}
+.steps h3{margin:.15rem 0 0;font-size:1.12rem;font-weight:800}
+.steps p{margin:.2rem 0 0;font-size:.9rem;font-weight:600;color:var(--dim);line-height:1.65}
+.premium{margin-top:2.5rem;overflow:hidden;border-radius:28px;border:1px solid var(--border);background:var(--surface);scroll-margin-top:1rem}
+.premium-head{background:var(--accent);padding:1.25rem;color:#fff}
+.premium-head h2{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:1.5rem;font-weight:900}
+.active-badge{border-radius:999px;background:rgba(255,255,255,.22);padding:.15rem .8rem;font-size:.9rem;font-weight:800}
+.premium-head p{margin:.3rem 0 0;font-weight:600;color:rgba(255,255,255,.88);line-height:1.7}
+.premium-body{padding:1.25rem}
+.feature-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.65rem;font-weight:700;line-height:1.6}
+.feature-list li{display:flex;align-items:center;gap:.65rem}
+.feature-list .f-ic{display:flex;height:2rem;width:2rem;flex-shrink:0;align-items:center;justify-content:center;border-radius:.7rem;background:var(--surface-2);color:var(--accent)}
+.plan{margin-top:1.25rem;border-radius:1.5rem;border:2px solid var(--border);padding:1rem}
+@media(min-width:640px){.plan{padding:1.25rem}}
+.plan.yearly{position:relative;margin-top:.9rem;border-color:var(--accent);background:var(--surface-2)}
+.plan .best{position:absolute;top:-.8rem;inset-inline-start:1rem;border-radius:999px;background:#fbbf24;color:#451a03;padding:.2rem .8rem;font-size:.78rem;font-weight:900}
+.plan-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}
+.plan.yearly .plan-row{margin-top:.3rem}
+.plan h3{margin:0;font-size:1.12rem;font-weight:900}
+.plan .plan-desc{margin:.15rem 0 0;font-size:.9rem;font-weight:600;color:var(--dim);line-height:1.65}
+.plan .price{flex-shrink:0;text-align:start}
+.plan .price .num{font-size:1.9rem;font-weight:900;font-variant-numeric:tabular-nums}
+.plan .price .per{font-weight:800;color:var(--dim)}
+.subscribe-btn{margin-top:.8rem;display:flex;width:100%;align-items:center;justify-content:center;gap:.5rem;
+  border-radius:1rem;padding:.9rem 1.5rem;font-size:1.12rem;font-weight:900;min-height:3.4rem;text-align:center}
+.subscribe-btn.monthly{background:var(--surface-2);color:var(--accent)}
+.subscribe-btn.yearly{background:var(--accent);color:#fff}
+.code-form{margin-top:1.1rem;border-top:1px solid var(--border);padding-top:1.1rem}
+.code-form label{display:flex;align-items:center;gap:.45rem;font-weight:900}
+.code-form label .ic{color:var(--accent)}
+.code-row{margin-top:.55rem;display:flex;gap:.5rem}
+.code-input{flex:1;min-width:0;border-radius:1rem;border:2px solid var(--border);background:var(--bg);
+  padding:.75rem 1rem;font-weight:700;outline:none;text-align:left;letter-spacing:.04em}
+.code-input::placeholder{color:var(--dim);letter-spacing:normal}
+.activate-btn{display:flex;align-items:center;gap:.4rem;border-radius:1rem;background:var(--accent);color:#fff;
+  padding:0 1.3rem;font-weight:900;min-height:3rem}
+.activate-btn:disabled{opacity:.7}
+.code-hint{margin:.5rem 0 0;font-size:.85rem;font-weight:600;color:var(--dim);line-height:1.65}
+.deactivate-btn{margin-top:1rem;width:100%;border-radius:1rem;background:var(--surface-2);padding:.65rem 1rem;font-size:.9rem;font-weight:800;color:var(--dim);min-height:2.9rem}
+.history{margin-top:2.5rem}
+.history-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.history-sub{width:100%;margin:0;font-size:.9rem;font-weight:600;color:var(--dim);line-height:1.65}
+.clear-btn{display:flex;align-items:center;gap:.4rem;border-radius:.8rem;background:var(--surface);padding:.55rem .8rem;font-size:.9rem;font-weight:800;color:var(--danger);min-height:2.6rem;border:1px solid var(--border)}
+.confirm-btn{border-radius:.8rem;background:var(--danger);color:#fff;padding:.55rem .8rem;font-size:.9rem;font-weight:800;min-height:2.6rem}
+.cancel-btn{border-radius:.8rem;background:var(--surface-2);padding:.55rem .8rem;font-size:.9rem;font-weight:800;min-height:2.6rem}
+.history-list{margin:1rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.history-item{display:flex;align-items:center;gap:.8rem;border-radius:1.5rem;border:1px solid var(--border);background:var(--surface);padding:.9rem}
+.history-item .plat-chip{height:2.75rem;width:2.75rem;border-radius:1rem;margin:0}
+.history-item .grow{flex:1;min-width:0}
+.history-item .title{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-item .title .star{color:#fbbf24;vertical-align:-2px;margin-inline-end:.25rem}
+.history-item .meta{font-size:.78rem;font-weight:700;color:var(--dim);margin-top:.15rem}
+.hist-btn{display:flex;height:2.75rem;width:2.75rem;flex-shrink:0;align-items:center;justify-content:center;border-radius:1rem;background:var(--surface-2);color:var(--dim)}
+.hist-btn.go{background:var(--accent);color:#fff}
+.hist-btn.fav-on{background:rgba(251,191,36,.2);color:var(--amber)}
+.hist-btn.del{color:var(--danger)}
+.hist-btn:disabled{opacity:.6}
+.empty-box{margin-top:1rem;border-radius:1.5rem;border:1px dashed var(--border);background:var(--surface);
+  padding:1.5rem 1rem;text-align:center;font-weight:700;color:var(--dim);line-height:1.7}
+.faq{margin-top:2.5rem}
+.faq h2{margin:0;font-size:1.5rem;font-weight:900;text-align:center}
+.faq-list{margin-top:1rem;display:flex;flex-direction:column;gap:.65rem}
+.faq details{border-radius:1.25rem;border:1px solid var(--border);background:var(--surface);padding:.2rem 1.1rem}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.85rem 0;font-weight:900;cursor:pointer;list-style:none;min-height:2.9rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{color:var(--accent);transition:transform .2s}
+.faq details[open ] summary .ic{transform:rotate(180deg)}
+.faq details p{margin:0 0 1rem;font-weight:600;color:var(--dim);line-height:1.8}
+footer{margin-top:3rem;text-align:center}
+footer .follow{font-weight:900;font-size:1.05rem;margin:0}
+.social-row{margin-top:.9rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.social-btn{display:flex;align-items:center;gap:.5rem;border-radius:999px;padding:.65rem 1.15rem;font-weight:900;min-height:2.9rem;color:#fff}
+.social-btn.fb{background:#1877f2}
+.social-btn.yt{background:#ff0033}
+.social-btn.wa{background:#25d366;color:#06351a}
+footer .tagline{margin:1.1rem auto 0;max-width:30rem;font-size:.9rem;font-weight:600;color:var(--dim);line-height:1.7}
+.modal-backdrop{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+@media(min-width:640px){.modal-backdrop{align-items:center;padding:1.5rem}}
+.modal{max-height:92vh;width:100%;max-width:32rem;overflow-y:auto;border-radius:28px 28px 0 0;background:var(--surface);padding:1.5rem;box-shadow:0 25px 60px rgba(0,0,0,.35)}
+@media(min-width:640px){.modal{border-radius:28px}}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}
+.modal-head h2{margin:0;display:flex;align-items:center;gap:.5rem;font-size:1.5rem;font-weight:900}
+.modal-head h2 .ic{color:var(--accent)}
+.modal-head p{margin:.25rem 0 0;font-size:.9rem;font-weight:600;color:var(--dim)}
+.modal-close{display:flex;height:2.6rem;width:2.6rem;flex-shrink:0;align-items:center;justify-content:center;border-radius:.8rem;border:1px solid var(--border)}
+.lang-search-wrap{position:relative;display:block;margin-top:1rem}
+.lang-search-wrap .ic{position:absolute;inset-inline-start:.8rem;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.lang-search{width:100%;border-radius:1rem;border:1px solid var(--border);background:var(--bg);
+  padding:.8rem .8rem;padding-inline-start:2.6rem;font-size:.95rem;font-weight:600;outline:none}
+.lang-grid{margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.lang-option{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-radius:1rem;
+  border:2px solid var(--border);padding:.75rem 1rem;text-align:start;min-height:3.4rem}
+.lang-option[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.lang-option .native{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-option .english{display:block;font-size:.78rem;font-weight:600;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-option .ic{color:var(--accent)}
+.lang-empty{margin-top:1.5rem;text-align:center;font-size:.9rem;font-weight:600;color:var(--dim)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <span id="langStatus" class="lang-status" role="status" hidden></span>
+    <button type="button" id="langBtn" class="lang-btn" aria-label="لغة الواجهة"></button>
+  </div>
+
+  <section class="hero">
+    <div class="hero-icons" aria-hidden="true">
+      <span class="floaty" style="background:#1877f2;color:#fff" data-icon="facebook" data-icon-size="22"></span>
+      <span class="floaty big" style="animation-delay:.4s" data-icon="download" data-icon-size="24"></span>
+      <span class="floaty" style="background:#fffc00;color:#111;animation-delay:.8s" data-icon="ghost" data-icon-size="22"></span>
+      <span class="floaty" style="background:#fe2c55;color:#fff;animation-delay:1.2s" data-icon="music" data-icon-size="22"></span>
+    </div>
+    <h1><span data-t="نزّل أي فيديو"></span><span class="accent" data-t="بضغطة وحدة"></span></h1>
+    <p data-t="فيسبوك، سناب شات، تيك توك — الصق الرابط واختر الجودة، وينزل عندك بأعلى دقة يعطيها المصدر، وبدون علامة مائية لتيك توك. والمشترك Premium يجهّز حتى 10 روابط دفعة وحدة."></p>
+  </section>
+
+  <section class="card" id="console" aria-label="تنزيل فيديو جديد">
+    <div class="mode-grid" role="group" id="modeGroup">
+      <button type="button" class="mode-btn" id="modeSingle" aria-pressed="true"></button>
+      <button type="button" class="mode-btn" id="modeBatch" aria-pressed="false"></button>
+    </div>
+    <div id="singlePane">
+      <div class="platform-row" role="group" id="platformRow"></div>
+      <label class="field-label" for="videoUrl"><span data-t="رابط الفيديو"></span><span id="detectedBadge" class="detected" hidden></span></label>
+      <div class="input-row">
+        <input id="videoUrl" class="url-input" type="url" inputmode="url" dir="ltr" autocomplete="off" spellcheck="false" placeholder="https://www.tiktok.com/@user/video/…" />
+        <button type="button" id="clearUrl" class="icon-btn" hidden></button>
+        <button type="button" id="pasteUrl" class="paste-btn"></button>
+      </div>
+      <p class="hint" id="platformHint"></p>
+      <button type="button" id="submitBtn" class="primary-btn pulse-ring"></button>
+      <p class="free-count" id="freeCount"></p>
+      <p class="notice" id="notice" role="status" hidden></p>
+    </div>
+    <div id="batchPane" hidden></div>
+  </section>
+
+  <div id="resultSlot"></div>
+  <div id="batchSlot"></div>
+  <div id="adSlot"></div>
+
+  <section class="steps" id="stepsSection">
+    <h2 data-t="ثلاث خطوات وبس"></h2>
+    <ol id="stepsList"></ol>
+  </section>
+
+  <section class="premium" id="premium">
+    <div class="premium-head">
+      <h2 id="premiumTitle"></h2>
+      <p id="premiumSub"></p>
+    </div>
+    <div class="premium-body">
+      <ul class="feature-list" id="featureList"></ul>
+      <p class="notice" id="premiumNotice" role="status" hidden></p>
+      <div class="plan">
+        <div class="plan-row">
+          <div>
+            <h3 data-t="الاشتراك الشهري"></h3>
+            <p class="plan-desc" data-t="كل مزايا Premium لمدة شهر، ويتجدد شهريًا."></p>
+          </div>
+          <p class="price"><span class="num">6</span> <span class="per" data-t="ريال / شهر"></span></p>
+        </div>
+        <a class="subscribe-btn monthly" id="subscribeMonthly" href="https://jafaar2.gumroad.com/l/ebrahim-premium" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <div class="plan yearly">
+        <span class="best" id="bestBadge"></span>
+        <div class="plan-row">
+          <div>
+            <h3 data-t="الاشتراك السنوي"></h3>
+            <p class="plan-desc" id="yearlyDesc"></p>
+          </div>
+          <p class="price"><span class="num">49</span> <span class="per" data-t="ريال / سنة"></span></p>
+        </div>
+        <a class="subscribe-btn yearly" id="subscribeYearly" href="https://jafaar2.gumroad.com/l/ebrahim-premium" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <div id="premiumAction"></div>
+    </div>
+  </section>
+
+  <section class="history" id="historySection">
+    <div class="history-head">
+      <h2 class="section-title" id="historyTitle"></h2>
+      <span id="historyActions"></span>
+      <p class="history-sub" id="historySub"></p>
+    </div>
+    <div id="historySlot"></div>
+  </section>
+
+  <section class="faq" id="faqSection">
+    <h2 data-t="أسئلة سريعة"></h2>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+
+  <footer>
+    <p class="follow" data-t="تابعنا لمقاطع جديدة كل يوم"></p>
+    <div class="social-row">
+      <a class="social-btn fb" href="https://www.facebook.com/EBRAHIM.JAAFAR55" target="_blank" rel="noopener noreferrer" id="socialFb"></a>
+      <a class="social-btn yt" href="https://www.youtube.com/@ebrahim_jaafar" target="_blank" rel="noopener noreferrer" id="socialYt"></a>
+      <a class="social-btn wa" href="https://whatsapp.com/channel/0029VbA4w0gD8SDwgyf2581y" target="_blank" rel="noopener noreferrer" id="socialWa"></a>
+    </div>
+    <p class="tagline" data-t="أداة لتنزيل فيديوهاتك العامة وحفظ نسخة منها بجودة عالية."></p>
+  </footer>
+</main>
+<div id="modalSlot"></div>
+<script>
+"use strict";
+/* منزّل الفيديوهات — public browser-only edition.
+   TikTok resolves through the tikwm API (CORS-open), Facebook/Snapchat
+   public pages are read through public CORS relays and parsed for the
+   media URLs the platforms themselves serve. Downloads go straight from
+   the platform CDN to the visitor's device. Free limit, Premium state,
+   language choice, translation cache and history live only in memory
+   for the current page session and reset when the page is closed. */
+var PAYMENT_LINK = "https://jafaar2.gumroad.com/l/ebrahim-premium";
+var MONTHLY_PRICE = 6, YEARLY_PRICE = 49, DAILY_LIMIT = 10;
+/* SHA-256 of the activation code (normalized), so the code itself never
+   ships in this public page. */
+var PREMIUM_CODE_HASH = "f061038bcc9a60a033d35487633984a1a3f5f81f6a735ebdc072deff9c9e44ba";
+
+var ICONS = {
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  crown: '<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>',
+  layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  link: '<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><path d="M8 12h8"/>',
+  paste: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.14a2.123 2.123 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.123 2.123 0 0 0 1.597-1.16z"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+  eraser: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',
+  copy: '<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  music: '<path d="M12 18V2l7 4"/><circle cx="8" cy="18" r="4"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  sparkles: '<path d="M12 3l1.9 5.8 5.8 1.9-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+  megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  badge: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  key: '<path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5"/>',
+  facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  ghost: '<path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 24l3-3V10a8 8 0 0 0-8-8z"/>',
+  youtube: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+  message: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  loader: '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>'
+};
+function icon(name, size, cls) {
+  size = size || 20;
+  return '<svg class="ic ' + (cls || "") + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function $(id) { return document.getElementById(id); }
+/* Public-share safe state: kept only in memory for this page session.
+   Nothing is persisted on the visitor's device or sent to storage. */
+var sessionStore = Object.create(null);
+function sessionGet(key) {
+  return Object.prototype.hasOwnProperty.call(sessionStore, key) ? sessionStore[key] : null;
+}
+function sessionSet(key, value) { sessionStore[key] = String(value); }
+function sessionRemove(key) { delete sessionStore[key]; }
+
+/* ---------------- i18n: 45 languages ----------------
+   Arabic is the source language, English is bundled, and every other
+   language is translated once in the visitor's browser (batched, then
+   cached in memory for the session). Device language is auto-detected
+   on each visit; a manual choice applies for the session; RTL
+   languages flip the layout. */
+var LANGUAGES = [
+  ["ar","العربية","Arabic",1],["en","English","English"],["es","Español","Spanish"],
+  ["fr","Français","French"],["de","Deutsch","German"],["pt","Português","Portuguese"],
+  ["it","Italiano","Italian"],["nl","Nederlands","Dutch"],["ru","Русский","Russian"],
+  ["uk","Українська","Ukrainian"],["pl","Polski","Polish"],["cs","Čeština","Czech"],
+  ["el","Ελληνικά","Greek"],["ro","Română","Romanian"],["hu","Magyar","Hungarian"],
+  ["sv","Svenska","Swedish"],["tr","Türkçe","Turkish"],["fa","فارسی","Persian",1],
+  ["ur","اردو","Urdu",1],["ps","پښتو","Pashto",1],["he","עברית","Hebrew",1],
+  ["hi","हिन्दी","Hindi"],["bn","বাংলা","Bengali"],["ta","தமிழ்","Tamil"],
+  ["te","తెలుగు","Telugu"],["ml","മലയാളം","Malayalam"],["ne","नेपाली","Nepali"],
+  ["si","සිංහල","Sinhala"],["id","Bahasa Indonesia","Indonesian"],["ms","Bahasa Melayu","Malay"],
+  ["fil","Filipino","Filipino"],["vi","Tiếng Việt","Vietnamese"],["th","ไทย","Thai"],
+  ["my","မြန်မာ","Burmese"],["km","ខ្មែរ","Khmer"],["zh","中文","Chinese (Simplified)"],
+  ["ja","日本語","Japanese"],["ko","한국어","Korean"],["sw","Kiswahili","Swahili"],
+  ["am","አማርኛ","Amharic"],["ha","Hausa","Hausa"],["yo","Yorùbá","Yoruba"],
+  ["az","Azərbaycan","Azerbaijani"],["kk","Қазақша","Kazakh"],["uz","O'zbek","Uzbek"]
+].map(function (l) { return { code: l[0], native: l[1], english: l[2], rtl: !!l[3] }; });
+
+var EN = {
+  "منزّل الفيديوهات":"Video Downloader",
+  "لغة الواجهة":"Interface language",
+  "اختر لغتك":"Choose your language",
+  "كل شيء بلغتك — اختر من أكثر من 40 لغة":"Everything in your language — pick from 40+ languages",
+  "ابحث عن لغة…":"Search for a language…",
+  "إغلاق":"Close",
+  "جارٍ ترجمة الواجهة إلى لغتك…":"Translating the interface into your language…",
+  "تعذّرت الترجمة الآن — تُعرض الإنجليزية مؤقتًا":"Translation failed for now — showing English temporarily",
+  "لا توجد لغة بهذا الاسم":"No language with that name",
+  "تيك توك":"TikTok","فيسبوك":"Facebook","سناب شات":"Snapchat","رابط آخر":"Other link","الموقع":"The site",
+  "يوتيوب":"YouTube","قناة واتساب":"WhatsApp channel",
+  "افتح الفيديو بتيك توك ← مشاركة ← نسخ الرابط، والصقه هنا.":"Open the video on TikTok, tap Share, then Copy link, and paste it here.",
+  "افتح الفيديو أو الريلز بفيسبوك ← مشاركة ← نسخ الرابط، والصقه هنا.":"Open the video or Reel on Facebook, tap Share, then Copy link, and paste it here.",
+  "افتح فيديو Spotlight بسناب ← مشاركة ← نسخ الرابط، والصقه هنا.":"Open the Spotlight video on Snapchat, tap Share, then Copy link, and paste it here.",
+  "الصق رابط أي فيديو عام وسنحاول تجهيزه لك.":"Paste any public video link and we will try to prepare it for you.",
+  "نزّل أي فيديو":"Download any video",
+  "بضغطة وحدة":"in one tap",
+  "فيسبوك، سناب شات، تيك توك — الصق الرابط واختر الجودة، وينزل عندك بأعلى دقة يعطيها المصدر، وبدون علامة مائية لتيك توك. والمشترك Premium يجهّز حتى 10 روابط دفعة وحدة.":"Facebook, Snapchat, TikTok — paste the link, pick the quality, and it downloads at the highest resolution the source offers, with no watermark for TikTok. Premium members can prepare up to 10 links at once.",
+  "تنزيل فيديو جديد":"Download a new video",
+  "وضع التنزيل":"Download mode",
+  "رابط واحد":"Single link",
+  "تنزيل جماعي":"Bulk download",
+  "اختر المنصة":"Choose the platform",
+  "رابط الفيديو":"Video link",
+  "تعرّفنا عليه: {platform} ✓":"Detected: {platform} ✓",
+  "مسح الرابط":"Clear the link",
+  "لصق":"Paste",
+  "جاري تجهيز الفيديو…":"Preparing your video…",
+  "جهّز التنزيل":"Get download links",
+  "تنزيلاتك المجانية في هذه الجلسة: {used} من {limit}":"Your free downloads in this session: {used} of {limit}",
+  "الصق رابط الفيديو أولًا، ثم اضغط «جهّز التنزيل».":"Paste the video link first, then tap Get download links.",
+  "الحافظة فاضية. انسخ رابط الفيديو أولًا ثم اضغط لصق.":"Your clipboard is empty. Copy the video link first, then tap Paste.",
+  "المتصفح منع اللصق التلقائي. الصق الرابط يدويًا بالضغط المطوّل داخل الخانة.":"The browser blocked automatic pasting. Long-press inside the field to paste the link manually.",
+  "صارت مشكلة بالاتصال. جرّب مرة ثانية بعد لحظات.":"A connection problem occurred. Try again in a few moments.",
+  "جهّز حتى 10 فيديوهات دفعة وحدة":"Prepare up to 10 videos at once",
+  "الصق روابط تيك توك وفيسبوك وسناب مع بعض، وتتجهز كلها مرة وحدة بأولوية معالجة أسرع، وتنزّلها بأعلى جودة بضغطة. المجاني: رابط واحد كل مرة.":"Paste TikTok, Facebook and Snapchat links together and they are all prepared at once with faster priority processing, ready to download in top quality with one tap. Free: one link at a time.",
+  "افتحها مع Premium":"Unlock it with Premium",
+  "روابط الفيديوهات":"Video links",
+  "{count} من 10 روابط":"{count} of 10 links",
+  "رابط بكل سطر، من أي منصة، حتى 10 روابط. تتجهز كلها دفعة وحدة بأولوية معالجة للمشتركين.":"One link per line, from any platform, up to 10 links. They are all prepared at once with priority processing for members.",
+  "لصق الروابط":"Paste links",
+  "مسح":"Clear",
+  "جاري تجهيز {count} فيديو…":"Preparing {count} videos…",
+  "جهّز الكل دفعة وحدة":"Prepare all at once",
+  "التنزيل الجماعي للمشتركين Premium. اشترك أو فعّل كودك هنا.":"Bulk download is for Premium members. Subscribe or activate your code here.",
+  "اشترك Premium لفتح التنزيل الجماعي وكل المزايا.":"Subscribe to Premium to unlock bulk download and every feature.",
+  "الصق روابط الفيديوهات أولًا، كل رابط بسطر، حتى 10 روابط.":"Paste the video links first, one per line, up to 10 links.",
+  "لقينا {count} رابط، بنجهّز أول 10 بس (الحد الأقصى للدفعة).":"We found {count} links; we will prepare the first 10 only (the batch limit).",
+  "الحافظة فاضية. انسخ الروابط أولًا ثم اضغط لصق.":"Your clipboard is empty. Copy the links first, then tap Paste.",
+  "المتصفح منع اللصق التلقائي. الصق الروابط يدويًا داخل الخانة.":"The browser blocked automatic pasting. Paste the links manually into the field.",
+  "جهّزنا {count} فيديو ✅ اختر جودة كل واحد ونزّله، أو نزّل الكل بأعلى جودة.":"Prepared {count} videos ✅ Pick a quality for each, or download them all in top quality.",
+  "جهّزنا {ok} من {total}. الباقي موضّح سببه تحت كل رابط.":"Prepared {ok} of {total}. The reason for the rest is shown under each link.",
+  "نتائج التنزيل الجماعي":"Bulk download results",
+  "فيديوهاتك الجاهزة ({count})":"Your ready videos ({count})",
+  "نزّل الكل بأعلى جودة":"Download all in top quality",
+  "ما قدرنا نجهّز هذا الرابط":"We could not prepare this link",
+  "بدأ تنزيل {count} فيديو بأعلى جودة ✅ إذا المتصفح سألك عن تنزيلات متعددة وافق عليها.":"Started downloading {count} videos in top quality ✅ If the browser asks about multiple downloads, allow them.",
+  "نزّلنا {done} من {total}. الباقي نزّله بزر كل فيديو لحاله.":"Downloaded {done} of {total}. Download the rest with each video's own button.",
+  "الفيديو الجاهز للتنزيل":"Video ready to download",
+  "معاينة الفيديو":"Video preview",
+  "تنزيل: {label}":"Download: {label}",
+  "{n} ثانية":"{n} sec",
+  "الصورة المصغرة":"Thumbnail",
+  "تنزيل الصورة المصغرة":"Download the thumbnail",
+  "نسخ الوصف والهاشتاقات":"Copy description and hashtags",
+  "الوصف والهاشتاقات":"Description and hashtags",
+  "الصوت فقط WAV":"Audio only (WAV)",
+  "نسخ رابط التنزيل":"Copy download link",
+  "الفيديو الأصلي":"Original video",
+  "فيديو ثاني":"Another video",
+  "نزّل فقط الفيديوهات اللي تملكها أو عندك إذن بحفظها.":"Only download videos you own or have permission to save.",
+  "بدأ التنزيل ✅ بتلقى الفيديو في ملفاتك / التنزيلات.":"Download started ✅ You will find the video in your files / downloads.",
+  "فتحنا الفيديو مباشرة: اضغط مطوّلًا عليه واختر «حفظ» أو شاركه إلى ملفاتك.":"We opened the video directly: long-press it and choose Save, or share it to your files.",
+  "وصلت حد التنزيل المجاني في هذه الجلسة ({limit}). اشترك Premium لتنزيل بلا حدود.":"You have reached this session's free download limit ({limit}). Subscribe to Premium for unlimited downloads.",
+  "«{feature}» ميزة للمشتركين Premium. اشترك أو فعّل كودك هنا.":"{feature} is a Premium feature. Subscribe or activate your code here.",
+  "المصدر ما أعطانا صورة مصغرة لهذا الفيديو.":"The source did not give us a thumbnail for this video.",
+  "بدأ تنزيل الصورة المصغرة بأعلى جودة أعطانا إياها المصدر ✅":"Thumbnail download started, at the highest quality the source gave us ✅",
+  "فتحنا الصورة المصغرة مباشرة: اضغط مطوّلًا عليها واختر «حفظ الصورة».":"We opened the thumbnail directly: long-press it and choose Save image.",
+  "المصدر ما أعطانا وصفًا لهذا الفيديو.":"The source did not give us a description for this video.",
+  "تم نسخ الوصف والهاشتاقات ✅ الصقه وين ما تبغى.":"Description and hashtags copied ✅ Paste them wherever you like.",
+  "استخراج الصوت":"Extract the audio",
+  "جاري استخراج الصوت من الفيديو على جهازك…":"Extracting the audio from the video on your device…",
+  "الفيديو كبير مرة لاستخراج الصوت على الجهاز. نزّل الفيديو نفسه بدلًا منه.":"This video is too large to extract audio on your device. Download the video itself instead.",
+  "الفيديو أطول من 10 دقائق، استخراج الصوت بيكون ثقيل على الجهاز.":"The video is longer than 10 minutes; extracting its audio would be heavy on your device.",
+  "بدأ تنزيل الصوت المستخرج WAV ✅ جودة الصوت الأصلية بدون فيديو.":"Extracted WAV audio download started ✅ Original audio quality, no video.",
+  "ما قدرنا نستخرج الصوت من هذا الفيديو على جهازك. جرّب فيديو أقصر، أو نزّل الفيديو كاملًا.":"We could not extract the audio from this video on your device. Try a shorter video, or download the full video.",
+  "تم نسخ رابط التنزيل المباشر ✅":"Direct download link copied ✅",
+  "ما قدرنا ننسخ تلقائيًا. انسخه يدويًا من الرابط الظاهر.":"We could not copy automatically. Copy it manually from the link shown.",
+  "جودة عالية HD — بدون علامة مائية":"High quality HD — no watermark",
+  "الأفضل للمشاهدة والمشاركة":"Best for watching and sharing",
+  "جودة عادية — بدون علامة مائية":"Standard quality — no watermark",
+  "حجم أصغر، أسرع بالتنزيل":"Smaller size, faster download",
+  "الصوت فقط MP3":"Audio only (MP3)",
+  "الموسيقى أو الصوت بدون فيديو":"The music or audio without video",
+  "أعلى جودة متاحة — بدون علامة مائية":"Highest available quality — no watermark",
+  "جودة بديلة":"Alternative quality",
+  "جودة {tag}":"{tag} quality",
+  "أعلى جودة متاحة":"Highest available quality",
+  "جودة أخف — حجم أصغر":"Lighter quality — smaller size",
+  "أفضل جودة يعطيها فيسبوك لهذا الفيديو":"The best quality Facebook offers for this video",
+  "الجودة الأصلية":"Original quality",
+  "الجودة الأصلية {dims}":"Original quality {dims}",
+  "أعلى جودة يعطيها سناب شات لهذا الفيديو":"The highest quality Snapchat offers for this video",
+  "تنزيل الفيديو مباشرة":"Download the video directly",
+  "فيديو تيك توك":"TikTok video",
+  "فيديو فيسبوك":"Facebook video",
+  "فيديو سناب شات":"Snapchat video",
+  "فيديو {author} على سناب شات":"{author} on Snapchat",
+  "فيديو":"Video",
+  "ما لقيت رابطًا صالحًا. انسخ رابط الفيديو والصقه هنا.":"No valid link found. Copy the video link and paste it here.",
+  "الرابط غير صالح. تأكد أنك نسخته كاملًا.":"That link is not valid. Make sure you copied it in full.",
+  "هذا الرابط غير مدعوم.":"This link is not supported.",
+  "ما قدرنا نوصل للفيديو. تأكد أن الفيديو عام (مو خاص) وأن الرابط صحيح، ثم جرّب مرة ثانية.":"We could not reach the video. Make sure it is public (not private) and the link is correct, then try again.",
+  "{platform} تأخر بالرد. جرّب مرة ثانية بعد لحظات.":"{platform} was slow to respond. Try again in a few moments.",
+  "ما قدرنا نوصل لفيديو {platform}. تأكد أن الفيديو عام وأن الرابط صحيح، ثم جرّب مرة ثانية.":"We could not reach the {platform} video. Make sure it is public and the link is correct, then try again.",
+  "إعلان":"Ad",
+  "تعبت من رابط رابط؟ Premium يجهّز 10 روابط دفعة وحدة وبدون إعلانات — {price} ريال/شهر.":"Tired of one link at a time? Premium prepares 10 links at once with no ads — {price} SAR/month.",
+  "شوف Premium":"See Premium",
+  "اختر خطتك: شهري أو سنوي، وكل المزايا تنفتح لك.":"Choose your plan: monthly or yearly, and every feature unlocks.",
+  "طريقة الاستخدام":"How it works",
+  "ثلاث خطوات وبس":"Just three steps",
+  "الخطوة {n}":"Step {n}",
+  "انسخ الرابط":"Copy the link",
+  "من زر المشاركة داخل تيك توك أو فيسبوك أو سناب شات.":"From the Share button inside TikTok, Facebook or Snapchat.",
+  "الصقه هنا":"Paste it here",
+  "اضغط «لصق» ثم «جهّز التنزيل» وانتظر ثواني.":"Tap Paste, then Get download links, and wait a few seconds.",
+  "اختر الجودة ونزّل":"Pick the quality and download",
+  "أعلى جودة، أو أخف، أو الصوت فقط لتيك توك.":"Top quality, a lighter one, or audio only for TikTok.",
+  "Premium والربح":"Premium",
+  "مفعّل في هذه الجلسة ✓":"Active in this session ✓",
+  "كل المزايا التالية تنفتح لك، والمجاني يظل رابط واحد كل مرة وبحد {limit} تنزيلات في الجلسة.":"All the features below unlock for you. Free stays one link at a time, up to {limit} downloads per session.",
+  "تنزيل جماعي: حتى 10 روابط دفعة وحدة وتنزيل الكل بأعلى جودة":"Bulk download: up to 10 links at once, download all in top quality",
+  "تنزيلات غير محدودة (المجاني {limit} في الجلسة)":"Unlimited downloads (free: {limit} per session)",
+  "تنزيل الصورة المصغرة بأعلى جودة متاحة + نسخ الوصف والهاشتاقات بضغطة":"Download the thumbnail in the highest available quality + copy the description and hashtags in one tap",
+  "الصوت فقط: MP3 لتيك توك، واستخراج صوت فيسبوك وسناب WAV على جهازك":"Audio only: MP3 for TikTok, and WAV audio extraction for Facebook and Snapchat on your device",
+  "بدون إعلانات نهائيًا":"No ads at all",
+  "أولوية معالجة أسرع: تجهيز متوازي وبحث فوري عن أعلى جودة":"Faster priority processing: parallel preparation and instant top-quality lookup",
+  "سجل الجلسة: ثبّت مفضلتك بالنجمة وشوف حتى 100 فيديو خلال جلستك الحالية":"Session history: star your favorites and see up to 100 videos during your current session",
+  "أعلى جودة HD وبدون علامة مائية لتيك توك":"Top HD quality, no watermark for TikTok",
+  "الاشتراك الشهري":"Monthly plan",
+  "كل مزايا Premium لمدة شهر، ويتجدد شهريًا.":"All Premium features for one month, renews monthly.",
+  "ريال / شهر":"SAR / month",
+  "ريال / سنة":"SAR / year",
+  "ريال":"SAR",
+  "اشترك شهريًا":"Subscribe monthly",
+  "اشترك سنويًا":"Subscribe yearly",
+  "اشترك شهريًا بـ{price} ريال":"Subscribe monthly for {price} SAR",
+  "اشترك سنويًا بـ{price} ريال":"Subscribe yearly for {price} SAR",
+  "الاشتراك السنوي":"Yearly plan",
+  "كل مزايا Premium لمدة سنة كاملة":"All Premium features for a full year",
+  "، يعادل {perMonth} ريال بالشهر بدل {full} ريال":", equal to {perMonth} SAR a month instead of {full} SAR",
+  "الأفضل قيمة":"Best value",
+  " · وفّر {amount} ريال":" · Save {amount} SAR",
+  "إلغاء تفعيل Premium في هذه الجلسة":"Deactivate Premium in this session",
+  "أدخل كود التفعيل اللي وصلك بعد الاشتراك.":"Enter the activation code you received after subscribing.",
+  "تم تفعيل Premium في هذه الجلسة ✅ كل المزايا مفتوحة الحين.":"Premium is now active in this session ✅ Every feature is unlocked.",
+  "الكود غير صحيح. تأكد منه مثل ما وصلك بعد الدفع.":"That code is not correct. Check it exactly as you received it after payment.",
+  "تم إلغاء تفعيل Premium في هذه الجلسة.":"Premium has been deactivated in this session.",
+  "عندك اشتراك؟ أدخل كود التفعيل":"Already subscribed? Enter your activation code",
+  "كود تفعيل Premium":"Premium activation code",
+  "فعّل":"Activate",
+  "الكود يوصلك بعد إتمام الدفع، والتفعيل يبقى خلال هذه الجلسة؛ أعد إدخاله عند فتح الصفحة من جديد.":"You receive the code after payment, and activation lasts for this session; enter it again when you reopen the page.",
+  "سجل الفيديوهات":"Video history",
+  "آخر الفيديوهات":"Recent videos",
+  "سجل هذه الجلسة: المثبتة بالنجمة تظهر أولًا، ويختفي السجل عند إغلاق الصفحة.":"This session's history: starred videos appear first, and the history disappears when you close the page.",
+  "المشترك Premium يثبّت مفضلته بالنجمة ويشوف سجل الجلسة حتى 100 فيديو.":"Premium members star favorites and see a session history of up to 100 videos.",
+  "أكّد المسح (المفضلة تبقى)":"Confirm clear (favorites stay)",
+  "إلغاء":"Cancel",
+  "مسح السجل":"Clear history",
+  "تجهيز تنزيل: {title}":"Prepare download: {title}",
+  "إلغاء تثبيت من المفضلة: {title}":"Unpin from favorites: {title}",
+  "تثبيت في المفضلة: {title}":"Pin to favorites: {title}",
+  "سجل الجلسة":"Session history",
+  "حذف من السجل: {title}":"Delete from history: {title}",
+  "لسا ما جهّزت أي فيديو. الصق أول رابط فوق وبيظهر هنا.":"You have not prepared any video yet. Paste your first link above and it will appear here.",
+  "أسئلة شائعة":"Frequently asked questions",
+  "أسئلة سريعة":"Quick questions",
+  "وش مزايا Premium؟":"What do I get with Premium?",
+  "تنزيل جماعي حتى 10 روابط دفعة وحدة، تنزيلات غير محدودة، الصورة المصغرة ونسخ الوصف والهاشتاقات، الصوت فقط، بدون إعلانات، أولوية معالجة أسرع، وسجل جلسة بتثبيت المفضلة. الشهري 6 ريال والسنوي 49 ريال.":"Bulk download of up to 10 links at once, unlimited downloads, thumbnail download and description/hashtag copying, audio only, no ads, faster priority processing, and session history with starred favorites. Monthly is 6 SAR and yearly is 49 SAR.",
+  "الصوت فقط لفيسبوك وسناب كيف يشتغل؟":"How does audio-only work for Facebook and Snapchat?",
+  "تيك توك يعطينا MP3 مباشرة. فيسبوك وسناب يعطيان ملف فيديو واحد مدمج الصوت والصورة، فالمشترك يستخرج الصوت على جهازه بصيغة WAV بجودة الصوت الأصلية.":"TikTok gives us an MP3 directly. Facebook and Snapchat give one combined audio+video file, so members extract the audio on their device as WAV at the original audio quality.",
+  "كيف أفعّل اشتراكي بعد الدفع؟":"How do I activate my subscription after paying?",
+  "يوصلك كود تفعيل بعد الاشتراك. أدخله بخانة «عندك اشتراك؟» بقسم Premium وينفتح كل شيء في جلستك الحالية مباشرة؛ أعد إدخاله عند فتح الصفحة من جديد.":"You receive an activation code after subscribing. Enter it in the Already subscribed box in the Premium section and everything unlocks in your current session right away; enter it again when you reopen the page.",
+  "هل التنزيل بدون علامة مائية؟":"Is the download watermark-free?",
+  "تيك توك: نعم، نجيب النسخة النظيفة بدون علامة. فيسبوك وسناب: الفيديو ينزل مثل ما هو بالمصدر، فإذا العلامة محفورة بالفيديو نفسه بتظل موجودة.":"TikTok: yes, we fetch the clean copy with no watermark. Facebook and Snapchat: the video downloads exactly as it is at the source, so if a watermark is burned into the video itself it stays.",
+  "ليش بعض الفيديوهات ما تشتغل؟":"Why do some videos not work?",
+  "إذا الفيديو خاص أو يحتاج تسجيل دخول أو انحذف، المنصة ما تعطينا ملفه. جرّب فيديو عامًا وتأكد أن الرابط يفتح عندك بدون حساب.":"If the video is private, needs a login, or was deleted, the platform will not give us its file. Try a public video and make sure the link opens for you without an account.",
+  "وين يروح الفيديو بعد التنزيل؟":"Where does the video go after downloading?",
+  "على أندرويد يروح لمجلد التنزيلات. على آيفون: إذا فتح الفيديو مباشرة اضغط مطوّلًا عليه واختر «حفظ في الصور» أو شاركه إلى «الملفات».":"On Android it goes to the Downloads folder. On iPhone: if the video opens directly, long-press it and choose Save to Photos or share it to Files.",
+  "هل الجودة أعلى من الأصل؟":"Is the quality higher than the original?",
+  "لا، أعلى جودة هنا هي أعلى جودة رُفع بها الفيديو أصلًا. لو الأصل 720p بينزل 720p، وما نخترع جودة وهمية.":"No — the top quality here is the highest quality the video was originally uploaded in. If the original is 720p it downloads as 720p; we do not invent fake quality.",
+  "تابعنا لمقاطع جديدة كل يوم":"Follow us for new clips every day",
+  "أداة لتنزيل فيديوهاتك العامة وحفظ نسخة منها بجودة عالية.":"A tool to download your public videos and keep a high-quality copy."
+};
+
+var LANG_KEY = "mnzwl-lang", DICT_PREFIX = "mnzwl-i18n-v2-";
+var state = {
+  lang: "ar", dict: {}, translating: false, translateError: false,
+  mode: "single", picked: "tiktok", isPremium: false,
+  result: null, batchResults: null, downloadingId: null, progress: null,
+  downloadingAll: false, confirmClear: false, resolving: false, batchResolving: false,
+  batchInput: "", batchNotice: "", notice: "", premiumNotice: ""
+};
+function langMeta(code) {
+  for (var i = 0; i < LANGUAGES.length; i++) if (LANGUAGES[i].code === code) return LANGUAGES[i];
+  return LANGUAGES[1];
+}
+function detectLanguage() {
+  var saved = sessionGet(LANG_KEY);
+  if (saved && LANGUAGES.some(function (l) { return l.code === saved; })) return saved;
+  var candidates = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+  for (var i = 0; i < candidates.length; i++) {
+    var code = String(candidates[i] || "").toLowerCase().split("-")[0];
+    if (code === "tl") code = "fil";
+    if (code === "iw") code = "he";
+    if (code === "in") code = "id";
+    if (LANGUAGES.some(function (l) { return l.code === code; })) return code;
+  }
+  return "en";
+}
+function t(key, vars) {
+  var text = state.lang === "ar" ? key : (state.dict[key] || EN[key] || key);
+  if (vars) {
+    Object.keys(vars).forEach(function (name) {
+      text = text.split("{" + name + "}").join(String(vars[name]));
+    });
+  }
+  return text;
+}
+/* Translate the bundled English strings into the visitor's language in
+   newline-batched chunks; placeholders like {count} survive the trip. */
+function translateChunk(texts, target) {
+  var joined = texts.join("\n");
+  var url = "https://simplytranslate.org/api/translate/?engine=iciba&from=en&to=" +
+    encodeURIComponent(target) + "&text=" + encodeURIComponent(joined);
+  return fetch(url).then(function (res) {
+    if (!res.ok) throw new Error("translate http " + res.status);
+    return res.json();
+  }).then(function (data) {
+    var out = String((data && data.translated_text) || "").split("\n");
+    if (out.length !== texts.length) throw new Error("translate line mismatch");
+    return out;
+  });
+}
+function ensureDict(code) {
+  if (code === "ar" || code === "en") { state.dict = {}; return Promise.resolve(); }
+  var cached = null;
+  try { cached = JSON.parse(sessionGet(DICT_PREFIX + code) || "null"); } catch (e) {}
+  if (cached && typeof cached === "object" && Object.keys(cached).length > 40) {
+    state.dict = cached; return Promise.resolve();
+  }
+  state.translating = true; state.translateError = false; renderLangButton();
+  var entries = Object.keys(EN).map(function (k) { return [k, EN[k]]; });
+  var chunks = [], current = [], size = 0;
+  entries.forEach(function (pair) {
+    if (size + pair[1].length > 1600 && current.length) { chunks.push(current); current = []; size = 0; }
+    current.push(pair); size += pair[1].length + 1;
+  });
+  if (current.length) chunks.push(current);
+  var built = {};
+  var chain = Promise.resolve();
+  chunks.forEach(function (chunk) {
+    chain = chain.then(function () {
+      return translateChunk(chunk.map(function (p) { return p[1]; }), code).then(function (lines) {
+        chunk.forEach(function (pair, i) { if (lines[i]) built[pair[0]] = lines[i].trim(); });
+      }).catch(function () {
+        /* fall back to one-by-one for this chunk */
+        var inner = Promise.resolve();
+        chunk.forEach(function (pair) {
+          inner = inner.then(function () {
+            return translateChunk([pair[1]], code).then(function (lines) {
+              if (lines[0]) built[pair[0]] = lines[0].trim();
+            }).catch(function () {});
+          });
+        });
+        return inner;
+      });
+    });
+  });
+  return chain.then(function () {
+    state.translating = false;
+    if (Object.keys(built).length < entries.length * 0.6) {
+      state.translateError = true; state.dict = {};
+    } else {
+      state.dict = built;
+      sessionSet(DICT_PREFIX + code, JSON.stringify(built));
+    }
+  }).catch(function () {
+    state.translating = false; state.translateError = true; state.dict = {};
+  });
+}
+
+/* ---------------- platform metadata ---------------- */
+var PLATFORMS = {
+  tiktok: { name: "تيك توك", color: "#fe2c55", textOn: "#ffffff", icon: "music",
+    hint: "افتح الفيديو بتيك توك ← مشاركة ← نسخ الرابط، والصقه هنا." },
+  facebook: { name: "فيسبوك", color: "#1877f2", textOn: "#ffffff", icon: "facebook",
+    hint: "افتح الفيديو أو الريلز بفيسبوك ← مشاركة ← نسخ الرابط، والصقه هنا." },
+  snapchat: { name: "سناب شات", color: "#fffc00", textOn: "#111111", icon: "ghost",
+    hint: "افتح فيديو Spotlight بسناب ← مشاركة ← نسخ الرابط، والصقه هنا." },
+  other: { name: "رابط آخر", color: "#7c3aed", textOn: "#ffffff", icon: "link",
+    hint: "الصق رابط أي فيديو عام وسنحاول تجهيزه لك." }
+};
+function detectFromText(text) {
+  var s = String(text || "").toLowerCase();
+  if (s.indexOf("tiktok.com") !== -1) return "tiktok";
+  if (s.indexOf("facebook.com") !== -1 || s.indexOf("fb.watch") !== -1 || s.indexOf("fb.com") !== -1) return "facebook";
+  if (s.indexOf("snapchat.com") !== -1) return "snapchat";
+  if (/https?:\/\//.test(s)) return "other";
+  return null;
+}
+function extractUrls(text) {
+  var matches = String(text || "").match(/https?:\/\/[^\s<>"']+/gi) || [];
+  var cleaned = matches.map(function (u) { return u.replace(/[)\].,،؛]+$/, ""); });
+  return cleaned.filter(function (u, i) { return cleaned.indexOf(u) === i; });
+}
+function formatBytes(bytes) {
+  if (!bytes) return "";
+  if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+function formatDuration(sec) {
+  if (!sec) return "";
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m > 0 ? m + ":" + String(s).padStart(2, "0") : t("{n} ثانية", { n: s });
+}
+function safeFilename(title, kind) {
+  var base = String(title || "").replace(/[\\/:*?"<>|#\n\r]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  return (base || "video") + "." + (kind === "audio" ? "mp3" : "mp4");
+}
+
+/* ---------------- session state: limit, premium, history ---------------- */
+var LIMIT_KEY = "mnzwl-daily-downloads", PREMIUM_KEY = "mnzwl-premium-active", HISTORY_KEY = "mnzwl-history-v1";
+function todayCount() {
+  try {
+    var parsed = JSON.parse(sessionGet(LIMIT_KEY) || "null");
+    return parsed && parsed.day === new Date().toDateString() ? (parsed.count || 0) : 0;
+  } catch (e) { return 0; }
+}
+function bumpTodayCount() {
+  var next = todayCount() + 1;
+  sessionSet(LIMIT_KEY, JSON.stringify({ day: new Date().toDateString(), count: next }));
+  return next;
+}
+function limitReached() { return !state.isPremium && todayCount() >= DAILY_LIMIT; }
+function loadHistory() {
+  try {
+    var rows = JSON.parse(sessionGet(HISTORY_KEY) || "[]");
+    return Array.isArray(rows) ? rows : [];
+  } catch (e) { return []; }
+}
+function saveHistory(rows) { sessionSet(HISTORY_KEY, JSON.stringify(rows.slice(0, 100))); }
+function rememberHistory(item) {
+  var rows = loadHistory();
+  var existing = null;
+  rows = rows.filter(function (r) {
+    if (r.sourceUrl === item.sourceUrl) { existing = r; return false; }
+    return true;
+  });
+  rows.unshift({
+    id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    platform: item.platform, sourceUrl: item.sourceUrl,
+    title: String(item.title || "").slice(0, 300), author: String(item.author || "").slice(0, 120),
+    favorite: existing ? !!existing.favorite : false, ts: Date.now()
+  });
+  saveHistory(rows);
+}
+function sha256Hex(text) {
+  if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return b.toString(16).padStart(2, "0");
+      }).join("");
+    });
+  }
+  return Promise.reject(new Error("no subtle crypto"));
+}
+function verifyCode(code) {
+  var normalized = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
+  if (!normalized) return Promise.resolve(false);
+  return sha256Hex(normalized).then(function (hash) { return hash === PREMIUM_CODE_HASH; })
+    .catch(function () { return false; });
+}
+
+/* ---------------- resolvers (browser-only) ---------------- */
+function fetchWithTimeout(url, options, timeoutMs) {
+  options = options || {};
+  if (window.AbortController) {
+    var controller = new AbortController();
+    options.signal = controller.signal;
+    var timer = setTimeout(function () { controller.abort(); }, timeoutMs || 25000);
+    return fetch(url, options).then(function (res) { clearTimeout(timer); return res; },
+      function (err) { clearTimeout(timer); throw err; });
+  }
+  return fetch(url, options);
+}
+/* Public CORS relays, tried in order, for reading public platform pages. */
+var RELAYS = [
+  function (u) { return "https://corsproxy.link/?url=" + encodeURIComponent(u); },
+  function (u) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
+  function (u) { return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); }
+];
+function fetchPageHtml(url) {
+  var attempt = function (i) {
+    if (i >= RELAYS.length) return Promise.reject(new Error("relay failed"));
+    return fetchWithTimeout(RELAYS[i](url), {}, 30000).then(function (res) {
+      if (!res.ok) throw new Error("relay http " + res.status);
+      return res.text();
+    }).then(function (html) {
+      if (!html || html.length < 400) throw new Error("relay empty");
+      return html;
+    }).catch(function () { return attempt(i + 1); });
+  };
+  return attempt(0);
+}
+function decodeEntities(s) {
+  return String(s || "")
+    .replace(/&#x([0-9a-fA-F]+);/g, function (_, hex) { return String.fromCodePoint(parseInt(hex, 16)); })
+    .replace(/&#(\d+);/g, function (_, dec) { return String.fromCodePoint(parseInt(dec, 10)); })
+    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+}
+function unescapeJsonUrl(s) {
+  var cleaned = decodeEntities(String(s || "").trim());
+  try {
+    var parsed = JSON.parse('"' + cleaned.replace(/"/g, '\\"') + '"');
+    if (typeof parsed === "string") return parsed;
+  } catch (e) {}
+  return cleaned.replace(/\\\\\//g, "/").replace(/\\\//g, "/")
+    .replace(/\\\\u0025/g, "%").replace(/\\u0025/g, "%")
+    .replace(/\\\\u0026/g, "&").replace(/\\u0026/g, "&")
+    .replace(/\\\\u003d/g, "=").replace(/\\u003d/g, "=")
+    .replace(/\\\\u003f/g, "?").replace(/\\u003f/g, "?");
+}
+function cleanTitle(raw, fallback) {
+  var cleaned = decodeEntities(raw || "").replace(/\s+/g, " ").trim();
+  if (!cleaned) return fallback;
+  return cleaned.length > 140 ? cleaned.slice(0, 140).trim() + "…" : cleaned;
+}
+function cleanDescription(raw) {
+  var cleaned = decodeEntities(raw || "").replace(/[ \t]+/g, " ").trim();
+  return cleaned.length > 2000 ? cleaned.slice(0, 2000).trim() : cleaned;
+}
+function metaContent(html, property) {
+  var patterns = [
+    new RegExp('<meta[^>]+(?:property|name)=["\']' + property + '["\'][^>]+content=["\']([^"\']+)["\']', "i"),
+    new RegExp('<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']' + property + '["\']', "i")
+  ];
+  for (var i = 0; i < patterns.length; i++) {
+    var m = html.match(patterns[i]);
+    if (m && m[1]) return decodeEntities(m[1]);
+  }
+  return null;
+}
+function jsonFieldUrls(html, keys) {
+  var urls = [];
+  keys.forEach(function (key) {
+    var re = new RegExp('"?\\\\?"?' + key + '\\\\?"?\\s*:\\s*\\\\?"([^"\\\\]+(?:\\\\.[^"\\\\]*)*)\\\\?"', "g");
+    var m;
+    while ((m = re.exec(html)) !== null) {
+      var url = unescapeJsonUrl(m[1]);
+      if (url.indexOf("http") === 0 && urls.indexOf(url) === -1) urls.push(url);
+    }
+  });
+  return urls;
+}
+function failure(platform, sourceUrl, errorKey, vars) {
+  return { ok: false, errorKey: errorKey, errorVars: vars || null, platform: platform,
+    title: "", author: "", description: "", thumbnailUrl: "", durationSec: null,
+    sourceUrl: sourceUrl || "", formats: [] };
+}
+function isPrivateHost(hostname) {
+  var host = String(hostname || "").toLowerCase();
+  if (host === "localhost" || /\.local$/.test(host) || /\.internal$/.test(host)) return true;
+  var m = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (m) {
+    var a = Number(m[1]), b = Number(m[2]);
+    if (a === 10 || a === 127 || a === 0) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 169 && b === 254) return true;
+  }
+  return host === "::1" || host.charAt(0) === "[";
+}
+function resolveOne(input) {
+  var urls = extractUrls(input);
+  if (!urls.length) return Promise.resolve(failure("other", "", "ما لقيت رابطًا صالحًا. انسخ رابط الفيديو والصقه هنا."));
+  var raw = urls[0], parsed;
+  try { parsed = new URL(raw); } catch (e) {
+    return Promise.resolve(failure("other", raw, "الرابط غير صالح. تأكد أنك نسخته كاملًا."));
+  }
+  if (!/^https?:$/.test(parsed.protocol) || isPrivateHost(parsed.hostname)) {
+    return Promise.resolve(failure("other", raw, "هذا الرابط غير مدعوم."));
+  }
+  var platform = detectFromText(raw) || "other";
+  var work = platform === "tiktok" ? resolveTikTok(parsed)
+    : platform === "facebook" ? resolveFacebook(parsed)
+    : platform === "snapchat" ? resolveSnapchat(parsed)
+    : resolveGeneric(parsed);
+  return work.then(function (resolved) {
+    if (!resolved.formats.length) {
+      return failure(platform, resolved.sourceUrl || raw,
+        "ما قدرنا نوصل للفيديو. تأكد أن الفيديو عام (مو خاص) وأن الرابط صحيح، ثم جرّب مرة ثانية.");
+    }
+    resolved.ok = true;
+    return resolved;
+  }).catch(function (err) {
+    if (err && (err.name === "AbortError" || err.name === "TimeoutError")) {
+      return failure(platform, raw, "{platform} تأخر بالرد. جرّب مرة ثانية بعد لحظات.",
+        { platform: t(PLATFORMS[platform].name) });
+    }
+    return failure(platform, raw,
+      "ما قدرنا نوصل لفيديو {platform}. تأكد أن الفيديو عام وأن الرابط صحيح، ثم جرّب مرة ثانية.",
+      { platform: t(PLATFORMS[platform].name) });
+  });
+}
+
+/* TikTok: tikwm API serves HD no-watermark + MP3 with open CORS. */
+function tikwmResolve(target) {
+  var body = new URLSearchParams({ url: target, hd: "1" });
+  return fetchWithTimeout("https://www.tikwm.com/api/", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: body.toString()
+  }, 30000).then(function (res) {
+    if (!res.ok) throw new Error("tikwm http " + res.status);
+    return res.json();
+  }).then(function (json) {
+    if (!json || json.code !== 0 || !json.data) return null;
+    var d = json.data, formats = [];
+    if (typeof d.hdplay === "string" && d.hdplay) {
+      formats.push({ id: "tt-hd", labelKey: "جودة عالية HD — بدون علامة مائية", kind: "video",
+        url: d.hdplay, sizeBytes: typeof d.hd_size === "number" ? d.hd_size : null,
+        noteKey: "الأفضل للمشاهدة والمشاركة" });
+    }
+    if (typeof d.play === "string" && d.play && d.play !== d.hdplay) {
+      formats.push({ id: "tt-sd", labelKey: "جودة عادية — بدون علامة مائية", kind: "video",
+        url: d.play, sizeBytes: typeof d.size === "number" ? d.size : null,
+        noteKey: "حجم أصغر، أسرع بالتنزيل" });
+    }
+    if (typeof d.music === "string" && d.music) {
+      formats.push({ id: "tt-audio", labelKey: "الصوت فقط MP3", kind: "audio",
+        url: d.music, sizeBytes: null, noteKey: "الموسيقى أو الصوت بدون فيديو" });
+    }
+    if (!formats.length) return null;
+    var author = d.author && typeof d.author.nickname === "string" ? d.author.nickname
+      : d.author && typeof d.author.unique_id === "string" ? "@" + d.author.unique_id : "";
+    var thumb = (typeof d.ai_dynamic_cover === "string" && d.ai_dynamic_cover) ||
+      (typeof d.origin_cover === "string" && d.origin_cover) ||
+      (typeof d.cover === "string" ? d.cover : "");
+    return { platform: "tiktok",
+      title: cleanTitle(typeof d.title === "string" ? d.title : "", t("فيديو تيك توك")),
+      author: author,
+      description: cleanDescription(typeof d.title === "string" ? d.title : ""),
+      thumbnailUrl: thumb,
+      durationSec: typeof d.duration === "number" ? d.duration : null,
+      sourceUrl: target, formats: formats };
+  });
+}
+function resolveTikTok(url) {
+  var target = url.toString();
+  return tikwmResolve(target).then(function (viaApi) {
+    if (viaApi) return viaApi;
+    return fetchPageHtml(target).then(function (html) {
+      var candidates = jsonFieldUrls(html, ["playAddr", "downloadAddr"]);
+      var og = metaContent(html, "og:video");
+      if (og && candidates.indexOf(og) === -1) candidates.push(og);
+      return { platform: "tiktok",
+        title: cleanTitle(metaContent(html, "og:title") || "", t("فيديو تيك توك")),
+        author: "",
+        description: cleanDescription(metaContent(html, "og:description") || metaContent(html, "og:title") || ""),
+        thumbnailUrl: metaContent(html, "og:image") || "",
+        durationSec: null, sourceUrl: target,
+        formats: candidates.slice(0, 2).map(function (u, i) {
+          return { id: "tt-" + i, kind: "video", url: u, sizeBytes: null, noteKey: "",
+            labelKey: i === 0 ? "أعلى جودة متاحة — بدون علامة مائية" : "جودة بديلة" };
+        }) };
+    });
+  }).catch(function () {
+    return fetchPageHtml(target).then(function (html) {
+      var candidates = jsonFieldUrls(html, ["playAddr", "downloadAddr"]);
+      var og = metaContent(html, "og:video");
+      if (og && candidates.indexOf(og) === -1) candidates.push(og);
+      return { platform: "tiktok",
+        title: cleanTitle(metaContent(html, "og:title") || "", t("فيديو تيك توك")),
+        author: "",
+        description: cleanDescription(metaContent(html, "og:description") || metaContent(html, "og:title") || ""),
+        thumbnailUrl: metaContent(html, "og:image") || "",
+        durationSec: null, sourceUrl: target,
+        formats: candidates.slice(0, 2).map(function (u, i) {
+          return { id: "tt-" + i, kind: "video", url: u, sizeBytes: null, noteKey: "",
+            labelKey: i === 0 ? "أعلى جودة متاحة — بدون علامة مائية" : "جودة بديلة" };
+        }) };
+    });
+  });
+}
+
+/* Facebook: the public video-plugin page and the video page itself carry
+   playable_url / hd_src / sd_src for public videos. */
+function facebookQualityScore(u) {
+  var tagScore = /1080p/.test(u) ? 4000000 : /720p/.test(u) ? 3000000
+    : /540p|480p/.test(u) ? 2000000 : /360p|sve_sd/.test(u) ? 500000 : 1000000;
+  var m = u.match(/[?&]bitrate=(\d+)/);
+  return tagScore + Math.min(m ? Number(m[1]) : 0, 900000);
+}
+function resolveFacebook(url) {
+  var original = url.toString();
+  var normalized = original
+    .replace("://m.facebook.com", "://www.facebook.com")
+    .replace("://web.facebook.com", "://www.facebook.com")
+    .replace("://mbasic.facebook.com", "://www.facebook.com");
+  var plugin = "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(normalized);
+  var targets = [plugin, normalized,
+    normalized.replace("://www.facebook.com", "://m.facebook.com")];
+  var collected = [], pageTitle = "", pageDescription = "", thumbnailUrl = "";
+  var absorb = function (html) {
+    var urls = jsonFieldUrls(html, ["playable_url_quality_hd", "browser_native_hd_url", "hd_src",
+      "playable_url", "browser_native_sd_url", "sd_src", "playable_url_quality_sd"]);
+    var og = metaContent(html, "og:video:secure_url") || metaContent(html, "og:video");
+    if (og) urls.push(og);
+    urls.forEach(function (u) { if (collected.indexOf(u) === -1) collected.push(u); });
+    if (!pageTitle) pageTitle = metaContent(html, "og:title") || metaContent(html, "description") || "";
+    if (!pageDescription) pageDescription = metaContent(html, "og:description") || "";
+    if (!thumbnailUrl) thumbnailUrl = metaContent(html, "og:image") || "";
+  };
+  var step = function (i) {
+    if (i >= targets.length) return Promise.resolve();
+    return fetchPageHtml(targets[i]).then(function (html) {
+      absorb(html);
+      var hasHd = collected.some(function (u) { return /720p|1080p/.test(u) || u.indexOf("hd") !== -1; });
+      if (collected.length && (hasHd || i >= 1) && pageTitle) return null;
+      return step(i + 1);
+    }).catch(function () { return step(i + 1); });
+  };
+  return step(0).then(function () {
+    var ranked = collected.slice().sort(function (a, b) {
+      return facebookQualityScore(b) - facebookQualityScore(a);
+    });
+    var rawTitle = pageTitle.replace(/\s*\|\s*Facebook\s*$/i, "");
+    var authorMatch = rawTitle.match(/\|\s*([^|]{2,40})\s*$/);
+    return { platform: "facebook",
+      title: cleanTitle(rawTitle.replace(/\|[^|]*$/, ""), t("فيديو فيسبوك")),
+      author: authorMatch ? authorMatch[1].trim() : "",
+      description: cleanDescription(pageDescription || rawTitle),
+      thumbnailUrl: thumbnailUrl, durationSec: null, sourceUrl: normalized,
+      formats: ranked.slice(0, 3).map(function (u, i) {
+        var tagMatch = u.match(/(1080p|720p|540p|480p|360p)/);
+        var tag = tagMatch ? tagMatch[1] : null;
+        return { id: "fb-" + i, kind: "video", url: u, sizeBytes: null,
+          labelKey: tag ? "جودة {tag}" : i === 0 ? "أعلى جودة متاحة" : "جودة أخف — حجم أصغر",
+          labelVars: tag ? { tag: tag + (tag === "1080p" || tag === "720p" ? " HD" : "") } : null,
+          noteKey: i === 0 ? "أفضل جودة يعطيها فيسبوك لهذا الفيديو" : "" };
+      }) };
+  });
+}
+
+/* Snapchat: public Spotlight pages expose og:video. */
+function resolveSnapchat(url) {
+  var target = url.toString();
+  return fetchPageHtml(target).then(function (html) {
+    var ogVideo = metaContent(html, "og:video:secure_url") || metaContent(html, "og:video");
+    if (!ogVideo) {
+      var candidates = jsonFieldUrls(html, ["mediaUrl", "videoUrl", "contentUrl"])
+        .filter(function (u) { return u.indexOf("sc-cdn") !== -1 || /\.mp4/.test(u); });
+      ogVideo = candidates[0] || null;
+    }
+    var width = metaContent(html, "og:video:width");
+    var height = metaContent(html, "og:video:height");
+    var rawTitle = metaContent(html, "og:title") || "";
+    var description = metaContent(html, "og:description") || metaContent(html, "description") || "";
+    var author = decodeEntities(rawTitle).replace(/\s+on Snapchat\s*$/i, "").trim();
+    var dims = width && height ? width + "×" + height : "";
+    return { platform: "snapchat",
+      title: cleanTitle(description, author ? t("فيديو {author} على سناب شات", { author: author }) : t("فيديو سناب شات")),
+      author: author, description: cleanDescription(description),
+      thumbnailUrl: metaContent(html, "og:image") || "",
+      durationSec: null, sourceUrl: target,
+      formats: ogVideo ? [{ id: "snap-0", kind: "video", url: ogVideo, sizeBytes: null,
+        labelKey: dims ? "الجودة الأصلية {dims}" : "الجودة الأصلية",
+        labelVars: dims ? { dims: dims } : null,
+        noteKey: "أعلى جودة يعطيها سناب شات لهذا الفيديو" }] : [] };
+  });
+}
+function resolveGeneric(url) {
+  var target = url.toString();
+  if (/\.(mp4|mov|webm|m4v)(\?|$)/i.test(url.pathname + url.search)) {
+    var name = "video";
+    try { name = decodeURIComponent(url.pathname.split("/").pop() || "video"); } catch (e) {}
+    return Promise.resolve({ platform: "other", title: name, author: "", description: "",
+      thumbnailUrl: "", durationSec: null, sourceUrl: target,
+      formats: [{ id: "direct-0", labelKey: "تنزيل الفيديو مباشرة", kind: "video",
+        url: target, sizeBytes: null, noteKey: "" }] });
+  }
+  return fetchPageHtml(target).then(function (html) {
+    var candidates = [metaContent(html, "og:video:secure_url"), metaContent(html, "og:video"),
+      metaContent(html, "twitter:player:stream")].filter(Boolean)
+      .concat(jsonFieldUrls(html, ["contentUrl"]));
+    var unique = candidates.filter(function (u, i) { return candidates.indexOf(u) === i; });
+    return { platform: "other",
+      title: cleanTitle(metaContent(html, "og:title") || "", t("فيديو")),
+      author: "", description: cleanDescription(metaContent(html, "og:description") || ""),
+      thumbnailUrl: metaContent(html, "og:image") || "",
+      durationSec: null, sourceUrl: target,
+      formats: unique.slice(0, 2).map(function (u, i) {
+        return { id: "web-" + i, kind: "video", url: u, sizeBytes: null, noteKey: "",
+          labelKey: i === 0 ? "أعلى جودة متاحة" : "جودة بديلة" };
+      }) };
+  });
+}
+
+/* ---------------- downloads ---------------- */
+function saveBlob(blob, filename) {
+  var objectUrl = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = objectUrl; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 4000);
+}
+function fetchWithProgress(url) {
+  return fetch(url).then(function (res) {
+    if (!res.ok || !res.body) throw new Error("fetch failed");
+    var total = Number(res.headers.get("content-length") || 0);
+    var reader = res.body.getReader(), chunks = [], received = 0;
+    var pump = function () {
+      return reader.read().then(function (part) {
+        if (part.done) return new Blob(chunks);
+        if (part.value) {
+          chunks.push(part.value); received += part.value.length;
+          if (total > 0) {
+            state.progress = Math.min(100, Math.round((received / total) * 100));
+            paintProgress();
+          }
+        }
+        return pump();
+      });
+    };
+    return pump();
+  });
+}
+function paintProgress() {
+  var bars = document.querySelectorAll("[data-progress-bar]");
+  bars.forEach(function (bar) {
+    if (bar.getAttribute("data-progress-bar") === state.downloadingId && state.progress !== null) {
+      bar.style.width = state.progress + "%";
+    }
+  });
+  var labels = document.querySelectorAll("[data-progress-label]");
+  labels.forEach(function (label) {
+    if (label.getAttribute("data-progress-label") === state.downloadingId) {
+      label.textContent = state.progress !== null ? state.progress + "%" : "…";
+    }
+  });
+}
+function setNotice(msg) { state.notice = msg || ""; renderNotice(); }
+function setBatchNotice(msg) { state.batchNotice = msg || ""; renderBatchPane(); }
+function setPremiumNotice(msg) { state.premiumNotice = msg || ""; renderPremium(); }
+function goPremium(message) {
+  setPremiumNotice(message);
+  var el = $("premium");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function premiumOnly(featureKey) {
+  if (state.isPremium) return true;
+  goPremium(t("«{feature}» ميزة للمشتركين Premium. اشترك أو فعّل كودك هنا.", { feature: t(featureKey) }));
+  return false;
+}
+function downloadFormat(format, item, downloadKey, opts) {
+  opts = opts || {};
+  if (limitReached()) {
+    goPremium(t("وصلت حد التنزيل المجاني في هذه الجلسة ({limit}). اشترك Premium لتنزيل بلا حدود.", { limit: DAILY_LIMIT }));
+    return Promise.resolve(false);
+  }
+  state.downloadingId = downloadKey; state.progress = null;
+  if (!opts.quiet) state.notice = "";
+  renderDynamic();
+  return fetchWithProgress(format.url).then(function (raw) {
+    var blob = new Blob([raw], { type: format.kind === "audio" ? "audio/mpeg" : "video/mp4" });
+    saveBlob(blob, safeFilename(item.title, format.kind));
+    bumpTodayCount();
+    if (!opts.quiet) state.notice = t("بدأ التنزيل ✅ بتلقى الفيديو في ملفاتك / التنزيلات.");
+    return true;
+  }).catch(function () {
+    if (opts.openFallback === false) return false;
+    window.open(format.url, "_blank", "noopener");
+    bumpTodayCount();
+    if (!opts.quiet) state.notice = t("فتحنا الفيديو مباشرة: اضغط مطوّلًا عليه واختر «حفظ» أو شاركه إلى ملفاتك.");
+    return true;
+  }).then(function (ok) {
+    state.downloadingId = null; state.progress = null;
+    renderDynamic();
+    return ok;
+  });
+}
+function downloadAllBatch() {
+  if (!state.batchResults || state.downloadingAll) return;
+  var ready = state.batchResults.map(function (item, index) { return { item: item, index: index }; })
+    .filter(function (entry) {
+      return entry.item.ok && entry.item.formats.some(function (f) { return f.kind === "video"; });
+    });
+  if (!ready.length) return;
+  state.downloadingAll = true; renderBatchResults();
+  var done = 0, chain = Promise.resolve();
+  ready.forEach(function (entry) {
+    chain = chain.then(function () {
+      var best = entry.item.formats.filter(function (f) { return f.kind === "video"; })[0];
+      return downloadFormat(best, entry.item, "batch-" + entry.index + "-" + best.id,
+        { openFallback: false, quiet: true }).then(function (ok) {
+        if (ok) done += 1;
+        return new Promise(function (r) { setTimeout(r, 600); });
+      });
+    });
+  });
+  chain.then(function () {
+    state.downloadingAll = false;
+    state.batchNotice = done === ready.length
+      ? t("بدأ تنزيل {count} فيديو بأعلى جودة ✅ إذا المتصفح سألك عن تنزيلات متعددة وافق عليها.", { count: done })
+      : t("نزّلنا {done} من {total}. الباقي نزّله بزر كل فيديو لحاله.", { done: done, total: ready.length });
+    renderDynamic();
+  });
+}
+function copyText(text, message) {
+  var done = function () { setNotice(message); };
+  var fail = function () { setNotice(t("ما قدرنا ننسخ تلقائيًا. انسخه يدويًا من الرابط الظاهر.")); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(fail);
+  } else fail();
+}
+function downloadThumbnail(item, downloadKey) {
+  if (!premiumOnly("تنزيل الصورة المصغرة")) return;
+  if (!item.thumbnailUrl) { setNotice(t("المصدر ما أعطانا صورة مصغرة لهذا الفيديو.")); return; }
+  state.downloadingId = downloadKey; state.progress = null; renderDynamic();
+  fetchWithProgress(item.thumbnailUrl).then(function (blob) {
+    var ext = blob.type.indexOf("png") !== -1 ? "png" : blob.type.indexOf("webp") !== -1 ? "webp" : "jpg";
+    saveBlob(new Blob([blob], { type: blob.type || "image/jpeg" }),
+      safeFilename(item.title, "video").replace(/\.mp4$/, "-thumbnail." + ext));
+    state.notice = t("بدأ تنزيل الصورة المصغرة بأعلى جودة أعطانا إياها المصدر ✅");
+  }).catch(function () {
+    window.open(item.thumbnailUrl, "_blank", "noopener");
+    state.notice = t("فتحنا الصورة المصغرة مباشرة: اضغط مطوّلًا عليها واختر «حفظ الصورة».");
+  }).then(function () {
+    state.downloadingId = null; state.progress = null; renderDynamic();
+  });
+}
+function copyDescription(item) {
+  if (!premiumOnly("نسخ الوصف والهاشتاقات")) return;
+  var text = String(item.description || item.title || "").trim();
+  if (!text) { setNotice(t("المصدر ما أعطانا وصفًا لهذا الفيديو.")); return; }
+  copyText(text, t("تم نسخ الوصف والهاشتاقات ✅ الصقه وين ما تبغى."));
+}
+function encodeWav(buffer) {
+  var channels = Math.min(2, buffer.numberOfChannels);
+  var sampleRate = buffer.sampleRate, frames = buffer.length;
+  var blockAlign = channels * 2, dataSize = frames * blockAlign;
+  var out = new ArrayBuffer(44 + dataSize), view = new DataView(out);
+  var writeText = function (offset, text) {
+    for (var i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+  };
+  writeText(0, "RIFF"); view.setUint32(4, 36 + dataSize, true); writeText(8, "WAVE");
+  writeText(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, channels, true); view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * blockAlign, true); view.setUint16(32, blockAlign, true);
+  view.setUint16(34, 16, true); writeText(36, "data"); view.setUint32(40, dataSize, true);
+  var channelData = [];
+  for (var c = 0; c < channels; c++) channelData.push(buffer.getChannelData(c));
+  var offset = 44;
+  for (var i = 0; i < frames; i++) {
+    for (var ch = 0; ch < channels; ch++) {
+      var sample = Math.max(-1, Math.min(1, channelData[ch][i] || 0));
+      view.setInt16(offset, sample * 0x7fff, true); offset += 2;
+    }
+  }
+  return new Blob([out], { type: "audio/wav" });
+}
+function extractAudio(item, downloadKey) {
+  if (!premiumOnly("استخراج الصوت")) return;
+  var video = item.formats.filter(function (f) { return f.kind === "video"; })[0];
+  if (!video) return;
+  state.downloadingId = downloadKey; state.progress = null;
+  state.notice = t("جاري استخراج الصوت من الفيديو على جهازك…");
+  renderDynamic();
+  fetchWithProgress(video.url).then(function (blob) {
+    if (blob.size > 80 * 1024 * 1024) {
+      state.notice = t("الفيديو كبير مرة لاستخراج الصوت على الجهاز. نزّل الفيديو نفسه بدلًا منه.");
+      return null;
+    }
+    return blob.arrayBuffer();
+  }).then(function (arrayBuffer) {
+    if (!arrayBuffer) return null;
+    var AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) throw new Error("no webaudio");
+    var ctx = new AudioCtor();
+    return ctx.decodeAudioData(arrayBuffer).then(function (audioBuffer) {
+      if (ctx.close) ctx.close().catch(function () {});
+      if (audioBuffer.duration > 600) {
+        state.notice = t("الفيديو أطول من 10 دقائق، استخراج الصوت بيكون ثقيل على الجهاز.");
+        return;
+      }
+      saveBlob(encodeWav(audioBuffer), safeFilename(item.title, "audio").replace(/\.mp3$/, ".wav"));
+      state.notice = t("بدأ تنزيل الصوت المستخرج WAV ✅ جودة الصوت الأصلية بدون فيديو.");
+    });
+  }).catch(function () {
+    state.notice = t("ما قدرنا نستخرج الصوت من هذا الفيديو على جهازك. جرّب فيديو أقصر، أو نزّل الفيديو كاملًا.");
+  }).then(function () {
+    state.downloadingId = null; state.progress = null; renderDynamic();
+  });
+}
+
+/* ---------------- rendering ---------------- */
+function formatLabel(format) { return t(format.labelKey, format.labelVars || undefined); }
+function formatButtons(item, keyPrefix) {
+  return item.formats.map(function (format, i) {
+    var key = keyPrefix + format.id;
+    var busy = state.downloadingId === key;
+    var label = formatLabel(format);
+    return '<button type="button" class="format-btn' + (i === 0 ? " first" : "") + '"' +
+      ' data-download="' + esc(key) + '"' + (state.downloadingId !== null ? " disabled" : "") +
+      ' aria-label="' + esc(t("تنزيل: {label}", { label: label })) + '">' +
+      (busy ? '<span class="progress" data-progress-bar="' + esc(key) + '" style="width:' +
+        (state.progress || 0) + '%"></span>' : "") +
+      '<span class="inner">' +
+      (busy ? icon("loader", 21, "spin") : icon(format.kind === "audio" ? "music" : "download", 21)) +
+      '<span class="label">' + esc(label) +
+      (format.noteKey ? '<span class="note">' + esc(t(format.noteKey)) + "</span>" : "") +
+      '</span><span class="size" data-progress-label="' + esc(key) + '">' +
+      (busy ? (state.progress !== null ? state.progress + "%" : "…") : esc(formatBytes(format.sizeBytes))) +
+      "</span></span></button>";
+  }).join("");
+}
+function extraButtons(item, keyPrefix, gridClass) {
+  var hasAudio = item.formats.some(function (f) { return f.kind === "audio"; });
+  var crown = state.isPremium ? "" : icon("crown", 14, "crown");
+  var thumbBusy = state.downloadingId === keyPrefix + "thumb";
+  var audioBusy = state.downloadingId === keyPrefix + "audio";
+  var cls = gridClass ? "extra-btn" : "link-btn";
+  return '<button type="button" class="' + cls + '" data-thumb="' + esc(keyPrefix) + '"' +
+      (state.downloadingId !== null ? " disabled" : "") + ">" +
+      (thumbBusy ? icon("loader", 16, "spin") : icon("image", 16)) +
+      esc(t("الصورة المصغرة")) + crown + "</button>" +
+    '<button type="button" class="' + cls + '" data-desc="' + esc(keyPrefix) + '">' +
+      icon("copy", 16) + esc(t(gridClass ? "نسخ الوصف والهاشتاقات" : "الوصف والهاشتاقات")) + crown + "</button>" +
+    (hasAudio ? "" :
+      '<button type="button" class="' + cls + '" data-audio="' + esc(keyPrefix) + '"' +
+      (state.downloadingId !== null ? " disabled" : "") + ">" +
+      (audioBusy ? icon("loader", 16, "spin") : icon("music", 16)) +
+      esc(t("الصوت فقط WAV")) + crown + "</button>");
+}
+function renderResult() {
+  var slot = $("resultSlot"), item = state.result;
+  if (!item || !item.ok) { slot.innerHTML = ""; return; }
+  var meta = PLATFORMS[item.platform];
+  var preview = item.formats.filter(function (f) { return f.kind === "video"; })[0];
+  slot.innerHTML =
+    '<section class="result-card" id="resultCard" aria-label="' + esc(t("الفيديو الجاهز للتنزيل")) + '">' +
+    (preview ? '<video src="' + esc(preview.url) + '" controls playsinline preload="metadata"' +
+      (item.thumbnailUrl ? ' poster="' + esc(item.thumbnailUrl) + '"' : "") +
+      ' aria-label="' + esc(t("معاينة الفيديو")) + '"></video>' : "") +
+    '<div class="result-body"><div class="result-head">' +
+    '<span class="plat-chip" style="background:' + meta.color + ";color:" + meta.textOn + '">' +
+      icon(meta.icon, 20) + "</span>" +
+    '<div style="min-width:0"><h2>' + esc(item.title) + "</h2>" +
+    '<p class="result-meta">' + esc(t(meta.name)) +
+      (item.author ? " · " + esc(item.author) : "") +
+      (item.durationSec ? " · " + esc(formatDuration(item.durationSec)) : "") + "</p></div></div>" +
+    '<div class="format-list">' + formatButtons(item, "single-") + "</div>" +
+    '<div class="extra-grid">' + extraButtons(item, "single-", true) + "</div>" +
+    '<div class="link-row">' +
+      '<button type="button" class="link-btn" id="copyDirectBtn">' + icon("copy", 16) + esc(t("نسخ رابط التنزيل")) + "</button>" +
+      '<a class="link-btn" href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
+        icon("external", 16) + esc(t("الفيديو الأصلي")) + "</a>" +
+      '<button type="button" class="link-btn" id="anotherBtn">' + icon("sparkles", 16) + esc(t("فيديو ثاني")) + "</button>" +
+    "</div>" +
+    '<p class="rights">' + icon("shield", 14) + esc(t("نزّل فقط الفيديوهات اللي تملكها أو عندك إذن بحفظها.")) + "</p>" +
+    "</div></section>";
+  bindItemButtons(slot, item, "single-");
+  var copyBtn = $("copyDirectBtn");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    copyText(item.formats[0] ? item.formats[0].url : "", t("تم نسخ رابط التنزيل المباشر ✅"));
+  });
+  var another = $("anotherBtn");
+  if (another) another.addEventListener("click", function () {
+    state.result = null; $("videoUrl").value = ""; state.notice = "";
+    renderDynamic(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+function bindItemButtons(root, item, keyPrefix) {
+  root.querySelectorAll("[data-download]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-download");
+      var formatId = key.slice(keyPrefix.length);
+      var format = item.formats.filter(function (f) { return f.id === formatId; })[0];
+      if (format) downloadFormat(format, item, key);
+    });
+  });
+  root.querySelectorAll("[data-thumb]").forEach(function (btn) {
+    btn.addEventListener("click", function () { downloadThumbnail(item, keyPrefix + "thumb"); });
+  });
+  root.querySelectorAll("[data-desc]").forEach(function (btn) {
+    btn.addEventListener("click", function () { copyDescription(item); });
+  });
+  root.querySelectorAll("[data-audio]").forEach(function (btn) {
+    btn.addEventListener("click", function () { extractAudio(item, keyPrefix + "audio"); });
+  });
+}
+function renderBatchResults() {
+  var slot = $("batchSlot"), results = state.batchResults;
+  if (!results || !results.length) { slot.innerHTML = ""; return; }
+  var okCount = results.filter(function (r) { return r.ok; }).length;
+  slot.innerHTML =
+    '<section class="batch-section" id="batchResults" aria-label="' + esc(t("نتائج التنزيل الجماعي")) + '">' +
+    '<div class="batch-head"><h2>' + icon("layers", 24) +
+      esc(t("فيديوهاتك الجاهزة ({count})", { count: okCount })) + "</h2>" +
+    '<button type="button" class="download-all" id="downloadAllBtn"' +
+      (state.downloadingAll || state.downloadingId !== null ? " disabled" : "") + ">" +
+      (state.downloadingAll ? icon("loader", 18, "spin") : icon("download", 18)) +
+      esc(t("نزّل الكل بأعلى جودة")) + "</button></div>" +
+    '<ul class="batch-list">' + results.map(function (item, index) {
+      var meta = PLATFORMS[item.platform];
+      var head = '<div class="head">' +
+        (item.ok && item.thumbnailUrl
+          ? '<img class="thumb" src="' + esc(item.thumbnailUrl) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />'
+          : '<span class="plat-chip" style="background:' + meta.color + ";color:" + meta.textOn +
+            ';height:2.75rem;width:2.75rem;border-radius:1rem;margin:0">' + icon(meta.icon, 20) + "</span>") +
+        '<div style="min-width:0;flex:1"><p class="title">' +
+          esc(item.ok ? item.title : t("ما قدرنا نجهّز هذا الرابط")) + "</p>" +
+        '<p class="meta">' + esc(t(meta.name)) +
+          (item.author ? " · " + esc(item.author) : "") +
+          (item.durationSec ? " · " + esc(formatDuration(item.durationSec)) : "") + "</p>" +
+        (!item.ok ? '<p class="error">' + esc(t(item.errorKey, item.errorVars || undefined)) + "</p>" : "") +
+        "</div></div>";
+      var body = item.ok
+        ? '<div class="format-list">' + formatButtons(item, "batch-" + index + "-") + "</div>" +
+          '<div class="batch-extra">' + extraButtons(item, "batch-" + index + "-", false) + "</div>"
+        : "";
+      return '<li class="batch-item" data-batch-index="' + index + '">' + head + body + "</li>";
+    }).join("") + "</ul></section>";
+  var allBtn = $("downloadAllBtn");
+  if (allBtn) allBtn.addEventListener("click", downloadAllBatch);
+  slot.querySelectorAll("[data-batch-index]").forEach(function (li) {
+    var index = Number(li.getAttribute("data-batch-index"));
+    var item = results[index];
+    if (item && item.ok) bindItemButtons(li, item, "batch-" + index + "-");
+  });
+}
+function renderAdSlot() {
+  var slot = $("adSlot");
+  if (state.isPremium) { slot.innerHTML = ""; return; }
+  slot.innerHTML =
+    '<aside class="ad-slot" aria-label="' + esc(t("إعلان")) + '">' +
+    '<p class="ad-label">' + icon("megaphone", 13) + esc(t("إعلان")) + "</p>" +
+    '<div class="ad-body"><p class="ad-text">' +
+      esc(t("تعبت من رابط رابط؟ Premium يجهّز 10 روابط دفعة وحدة وبدون إعلانات — {price} ريال/شهر.", { price: MONTHLY_PRICE })) +
+    '</p><button type="button" class="ad-btn" id="adPremiumBtn">' + icon("crown", 15) +
+      esc(t("شوف Premium")) + "</button></div></aside>";
+  var btn = $("adPremiumBtn");
+  if (btn) btn.addEventListener("click", function () {
+    goPremium(t("اختر خطتك: شهري أو سنوي، وكل المزايا تنفتح لك."));
+  });
+}
+function codeFormHtml(idPrefix) {
+  return '<form class="code-form" id="' + idPrefix + 'Form">' +
+    '<label for="' + idPrefix + 'Input">' + icon("key", 18) + esc(t("عندك اشتراك؟ أدخل كود التفعيل")) + "</label>" +
+    '<div class="code-row">' +
+    '<input id="' + idPrefix + 'Input" class="code-input" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="' + esc(t("كود تفعيل Premium")) + '" />' +
+    '<button type="submit" class="activate-btn">' + esc(t("فعّل")) + "</button></div>" +
+    '<p class="code-hint">' + esc(t("الكود يوصلك بعد إتمام الدفع، والتفعيل يبقى خلال هذه الجلسة؛ أعد إدخاله عند فتح الصفحة من جديد.")) + "</p></form>";
+}
+function bindCodeForm(idPrefix) {
+  var form = $(idPrefix + "Form");
+  if (!form) return;
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var input = $(idPrefix + "Input");
+    activatePremium(input ? input.value : "");
+  });
+}
+function activatePremium(code) {
+  if (!String(code || "").trim()) {
+    setPremiumNotice(t("أدخل كود التفعيل اللي وصلك بعد الاشتراك."));
+    return;
+  }
+  verifyCode(code).then(function (ok) {
+    if (ok) {
+      state.isPremium = true;
+      sessionSet(PREMIUM_KEY, "1");
+      state.premiumNotice = t("تم تفعيل Premium في هذه الجلسة ✅ كل المزايا مفتوحة الحين.");
+      state.batchNotice = "";
+    } else {
+      state.premiumNotice = t("الكود غير صحيح. تأكد منه مثل ما وصلك بعد الدفع.");
+    }
+    renderAll();
+  });
+}
+function deactivatePremium() {
+  state.isPremium = false;
+  state.batchResults = null;
+  sessionRemove(PREMIUM_KEY);
+  state.premiumNotice = t("تم إلغاء تفعيل Premium في هذه الجلسة.");
+  renderAll();
+}
+function renderPremium() {
+  $("premiumTitle").innerHTML = icon("crown", 26) + " Premium" +
+    (state.isPremium ? '<span class="active-badge">' + esc(t("مفعّل في هذه الجلسة ✓")) + "</span>" : "");
+  $("premiumSub").textContent = t("كل المزايا التالية تنفتح لك، والمجاني يظل رابط واحد كل مرة وبحد {limit} تنزيلات في الجلسة.", { limit: DAILY_LIMIT });
+  var features = [
+    ["layers", "تنزيل جماعي: حتى 10 روابط دفعة وحدة وتنزيل الكل بأعلى جودة", null],
+    ["zap", "تنزيلات غير محدودة (المجاني {limit} في الجلسة)", { limit: DAILY_LIMIT }],
+    ["image", "تنزيل الصورة المصغرة بأعلى جودة متاحة + نسخ الوصف والهاشتاقات بضغطة", null],
+    ["music", "الصوت فقط: MP3 لتيك توك، واستخراج صوت فيسبوك وسناب WAV على جهازك", null],
+    ["megaphone", "بدون إعلانات نهائيًا", null],
+    ["gauge", "أولوية معالجة أسرع: تجهيز متوازي وبحث فوري عن أعلى جودة", null],
+    ["star", "سجل الجلسة: ثبّت مفضلتك بالنجمة وشوف حتى 100 فيديو خلال جلستك الحالية", null],
+    ["badge", "أعلى جودة HD وبدون علامة مائية لتيك توك", null]
+  ];
+  $("featureList").innerHTML = features.map(function (f) {
+    return '<li><span class="f-ic">' + icon(f[0], 19) + "</span>" + esc(t(f[1], f[2] || undefined)) + "</li>";
+  }).join("");
+  var notice = $("premiumNotice");
+  notice.hidden = !state.premiumNotice;
+  notice.textContent = state.premiumNotice || "";
+  $("bestBadge").textContent = t("الأفضل قيمة") +
+    (MONTHLY_PRICE * 12 > YEARLY_PRICE ? t(" · وفّر {amount} ريال", { amount: MONTHLY_PRICE * 12 - YEARLY_PRICE }) : "");
+  $("yearlyDesc").textContent = t("كل مزايا Premium لمدة سنة كاملة") +
+    t("، يعادل {perMonth} ريال بالشهر بدل {full} ريال",
+      { perMonth: (YEARLY_PRICE / 12).toFixed(1), full: MONTHLY_PRICE * 12 }) + ".";
+  var monthly = $("subscribeMonthly"), yearly = $("subscribeYearly");
+  monthly.innerHTML = icon("crown", 20) + esc(t("اشترك شهريًا")) + " — " + MONTHLY_PRICE + " " + esc(t("ريال"));
+  monthly.setAttribute("aria-label", t("اشترك شهريًا بـ{price} ريال", { price: MONTHLY_PRICE }));
+  yearly.innerHTML = icon("crown", 20) + esc(t("اشترك سنويًا")) + " — " + YEARLY_PRICE + " " + esc(t("ريال"));
+  yearly.setAttribute("aria-label", t("اشترك سنويًا بـ{price} ريال", { price: YEARLY_PRICE }));
+  var action = $("premiumAction");
+  if (state.isPremium) {
+    action.innerHTML = '<button type="button" class="deactivate-btn" id="deactivateBtn">' +
+      esc(t("إلغاء تفعيل Premium في هذه الجلسة")) + "</button>";
+    $("deactivateBtn").addEventListener("click", deactivatePremium);
+  } else {
+    action.innerHTML = codeFormHtml("premiumCode");
+    bindCodeForm("premiumCode");
+  }
+}
+function renderHistory() {
+  $("historyTitle").innerHTML = icon("history", 24) + esc(t("آخر الفيديوهات"));
+  $("historySub").textContent = state.isPremium
+    ? t("سجل هذه الجلسة: المثبتة بالنجمة تظهر أولًا، ويختفي السجل عند إغلاق الصفحة.")
+    : t("المشترك Premium يثبّت مفضلته بالنجمة ويشوف سجل الجلسة حتى 100 فيديو.");
+  var rows = loadHistory().slice().sort(function (a, b) {
+    return (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0) || b.ts - a.ts;
+  }).slice(0, state.isPremium ? 100 : 30);
+  var actions = $("historyActions");
+  if (rows.length && state.confirmClear) {
+    actions.innerHTML = '<button type="button" class="confirm-btn" id="confirmClearBtn">' +
+      esc(t("أكّد المسح (المفضلة تبقى)")) + '</button> ' +
+      '<button type="button" class="cancel-btn" id="cancelClearBtn">' + esc(t("إلغاء")) + "</button>";
+    $("confirmClearBtn").addEventListener("click", function () {
+      saveHistory(loadHistory().filter(function (r) { return r.favorite; }));
+      state.confirmClear = false; renderHistory();
+    });
+    $("cancelClearBtn").addEventListener("click", function () {
+      state.confirmClear = false; renderHistory();
+    });
+  } else if (rows.length) {
+    actions.innerHTML = '<button type="button" class="clear-btn" id="clearHistoryBtn">' +
+      icon("eraser", 16) + esc(t("مسح السجل")) + "</button>";
+    $("clearHistoryBtn").addEventListener("click", function () {
+      state.confirmClear = true; renderHistory();
+    });
+  } else actions.innerHTML = "";
+  var slot = $("historySlot");
+  if (!rows.length) {
+    slot.innerHTML = '<p class="empty-box">' + esc(t("لسا ما جهّزت أي فيديو. الصق أول رابط فوق وبيظهر هنا.")) + "</p>";
+    return;
+  }
+  slot.innerHTML = '<ul class="history-list">' + rows.map(function (item) {
+    var meta = PLATFORMS[item.platform] || PLATFORMS.other;
+    var when = "";
+    try {
+      when = new Date(item.ts).toLocaleString(state.lang, {
+        day: "numeric", month: "short", hour: "numeric", minute: "2-digit"
+      });
+    } catch (e) {}
+    return '<li class="history-item" data-history-id="' + esc(item.id) + '">' +
+      '<span class="plat-chip" style="background:' + meta.color + ";color:" + meta.textOn + '">' +
+        icon(meta.icon, 20) + "</span>" +
+      '<div class="grow"><p class="title">' +
+        (item.favorite ? '<span class="star">' + icon("star", 15) + "</span>" : "") +
+        esc(item.title) + "</p>" +
+      '<p class="meta">' + esc(t(meta.name)) + (item.author ? " · " + esc(item.author) : "") +
+        (when ? " · " + esc(when) : "") + "</p></div>" +
+      '<button type="button" class="hist-btn go" data-hist-go aria-label="' +
+        esc(t("تجهيز تنزيل: {title}", { title: item.title })) + '"' +
+        (state.resolving ? " disabled" : "") + ">" + icon("download", 19) + "</button>" +
+      '<button type="button" class="hist-btn' + (item.favorite ? " fav-on" : "") + '" data-hist-fav aria-pressed="' +
+        (item.favorite ? "true" : "false") + '" aria-label="' +
+        esc(t(item.favorite ? "إلغاء تثبيت من المفضلة: {title}" : "تثبيت في المفضلة: {title}", { title: item.title })) + '">' +
+        icon("star", 18) + "</button>" +
+      '<button type="button" class="hist-btn del" data-hist-del aria-label="' +
+        esc(t("حذف من السجل: {title}", { title: item.title })) + '">' + icon("trash", 18) + "</button>" +
+      "</li>";
+  }).join("") + "</ul>";
+  slot.querySelectorAll("[data-history-id]").forEach(function (li) {
+    var id = li.getAttribute("data-history-id");
+    var item = rows.filter(function (r) { return r.id === id; })[0];
+    if (!item) return;
+    li.querySelector("[data-hist-go]").addEventListener("click", function () {
+      $("videoUrl").value = item.sourceUrl;
+      state.mode = "single"; state.result = null;
+      renderConsole();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      submitSingle();
+    });
+    li.querySelector("[data-hist-fav]").addEventListener("click", function () {
+      if (!premiumOnly("سجل الجلسة")) return;
+      var all = loadHistory();
+      all.forEach(function (r) { if (r.id === id) r.favorite = !r.favorite; });
+      saveHistory(all); renderHistory();
+    });
+    li.querySelector("[data-hist-del]").addEventListener("click", function () {
+      saveHistory(loadHistory().filter(function (r) { return r.id !== id; }));
+      renderHistory();
+    });
+  });
+}
+function renderSteps() {
+  var steps = [
+    ["share", "انسخ الرابط", "من زر المشاركة داخل تيك توك أو فيسبوك أو سناب شات."],
+    ["paste", "الصقه هنا", "اضغط «لصق» ثم «جهّز التنزيل» وانتظر ثواني."],
+    ["download", "اختر الجودة ونزّل", "أعلى جودة، أو أخف، أو الصوت فقط لتيك توك."]
+  ];
+  $("stepsList").innerHTML = steps.map(function (step, i) {
+    return '<li><span class="step-ic">' + icon(step[0], 22) + "</span>" +
+      '<p class="step-n">' + esc(t("الخطوة {n}", { n: i + 1 })) + "</p>" +
+      "<h3>" + esc(t(step[1])) + "</h3><p>" + esc(t(step[2])) + "</p></li>";
+  }).join("");
+}
+function renderFaq() {
+  var faqs = [
+    ["وش مزايا Premium؟", "تنزيل جماعي حتى 10 روابط دفعة وحدة، تنزيلات غير محدودة، الصورة المصغرة ونسخ الوصف والهاشتاقات، الصوت فقط، بدون إعلانات، أولوية معالجة أسرع، وسجل جلسة بتثبيت المفضلة. الشهري 6 ريال والسنوي 49 ريال."],
+    ["الصوت فقط لفيسبوك وسناب كيف يشتغل؟", "تيك توك يعطينا MP3 مباشرة. فيسبوك وسناب يعطيان ملف فيديو واحد مدمج الصوت والصورة، فالمشترك يستخرج الصوت على جهازه بصيغة WAV بجودة الصوت الأصلية."],
+    ["كيف أفعّل اشتراكي بعد الدفع؟", "يوصلك كود تفعيل بعد الاشتراك. أدخله بخانة «عندك اشتراك؟» بقسم Premium وينفتح كل شيء في جلستك الحالية مباشرة؛ أعد إدخاله عند فتح الصفحة من جديد."],
+    ["هل التنزيل بدون علامة مائية؟", "تيك توك: نعم، نجيب النسخة النظيفة بدون علامة. فيسبوك وسناب: الفيديو ينزل مثل ما هو بالمصدر، فإذا العلامة محفورة بالفيديو نفسه بتظل موجودة."],
+    ["ليش بعض الفيديوهات ما تشتغل؟", "إذا الفيديو خاص أو يحتاج تسجيل دخول أو انحذف، المنصة ما تعطينا ملفه. جرّب فيديو عامًا وتأكد أن الرابط يفتح عندك بدون حساب."],
+    ["وين يروح الفيديو بعد التنزيل؟", "على أندرويد يروح لمجلد التنزيلات. على آيفون: إذا فتح الفيديو مباشرة اضغط مطوّلًا عليه واختر «حفظ في الصور» أو شاركه إلى «الملفات»."],
+    ["هل الجودة أعلى من الأصل؟", "لا، أعلى جودة هنا هي أعلى جودة رُفع بها الفيديو أصلًا. لو الأصل 720p بينزل 720p، وما نخترع جودة وهمية."]
+  ];
+  $("faqList").innerHTML = faqs.map(function (faq) {
+    return "<details><summary>" + esc(t(faq[0])) + icon("chevron", 18) + "</summary><p>" +
+      esc(t(faq[1])) + "</p></details>";
+  }).join("");
+}
+function renderNotice() {
+  var notice = $("notice");
+  notice.hidden = !state.notice;
+  notice.textContent = state.notice || "";
+}
+function activePlatform() {
+  return detectFromText($("videoUrl").value) || state.picked;
+}
+function renderConsole() {
+  $("modeGroup").setAttribute("aria-label", t("وضع التنزيل"));
+  $("console").setAttribute("aria-label", t("تنزيل فيديو جديد"));
+  var single = $("modeSingle"), batch = $("modeBatch");
+  single.setAttribute("aria-pressed", state.mode === "single" ? "true" : "false");
+  batch.setAttribute("aria-pressed", state.mode === "batch" ? "true" : "false");
+  single.innerHTML = icon("link", 19) + esc(t("رابط واحد"));
+  batch.innerHTML = icon("layers", 19) + esc(t("تنزيل جماعي")) +
+    '<span class="premium-badge">' + icon("crown", 12) + "Premium</span>";
+  $("singlePane").hidden = state.mode !== "single";
+  $("batchPane").hidden = state.mode !== "batch";
+  var active = activePlatform();
+  $("platformRow").setAttribute("aria-label", t("اختر المنصة"));
+  $("platformRow").innerHTML = ["tiktok", "facebook", "snapchat"].map(function (p) {
+    var meta = PLATFORMS[p], isActive = active === p;
+    return '<button type="button" class="platform-btn" data-platform="' + p + '" aria-pressed="' +
+      (isActive ? "true" : "false") + '"' +
+      (isActive ? ' style="background:' + meta.color + ";color:" + meta.textOn + '"' : "") + ">" +
+      icon(meta.icon, 20) + esc(t(meta.name)) + "</button>";
+  }).join("");
+  $("platformRow").querySelectorAll("[data-platform]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.picked = btn.getAttribute("data-platform");
+      renderConsole();
+    });
+  });
+  var detected = detectFromText($("videoUrl").value);
+  var badge = $("detectedBadge");
+  badge.hidden = !detected;
+  if (detected) badge.textContent = t("تعرّفنا عليه: {platform} ✓", { platform: t(PLATFORMS[detected].name) });
+  $("clearUrl").hidden = !$("videoUrl").value;
+  $("clearUrl").innerHTML = icon("x", 20);
+  $("clearUrl").setAttribute("aria-label", t("مسح الرابط"));
+  $("pasteUrl").innerHTML = icon("paste", 19) + esc(t("لصق"));
+  $("platformHint").textContent = t(PLATFORMS[active].hint);
+  var submit = $("submitBtn");
+  submit.disabled = state.resolving;
+  submit.classList.toggle("pulse-ring", !state.resolving);
+  submit.innerHTML = state.resolving
+    ? icon("loader", 24, "spin") + esc(t("جاري تجهيز الفيديو…"))
+    : icon("download", 24) + esc(t("جهّز التنزيل"));
+  $("freeCount").textContent = state.isPremium ? "" :
+    t("تنزيلاتك المجانية في هذه الجلسة: {used} من {limit}",
+      { used: Math.min(todayCount(), DAILY_LIMIT), limit: DAILY_LIMIT });
+  renderNotice();
+  renderBatchPane();
+}
+function renderBatchPane() {
+  var pane = $("batchPane");
+  if (state.mode !== "batch") return;
+  if (!state.isPremium) {
+    pane.innerHTML =
+      '<div class="locked-box"><span class="lock-ic">' + icon("layers", 28) + "</span>" +
+      "<h2>" + esc(t("جهّز حتى 10 فيديوهات دفعة وحدة")) + "</h2>" +
+      "<p>" + esc(t("الصق روابط تيك توك وفيسبوك وسناب مع بعض، وتتجهز كلها مرة وحدة بأولوية معالجة أسرع، وتنزّلها بأعلى جودة بضغطة. المجاني: رابط واحد كل مرة.")) + "</p>" +
+      '<button type="button" class="primary-btn" id="batchUnlockBtn">' + icon("crown", 21) +
+        esc(t("افتحها مع Premium")) + "</button>" +
+      codeFormHtml("batchCode") + "</div>";
+    $("batchUnlockBtn").addEventListener("click", function () {
+      goPremium(t("اشترك Premium لفتح التنزيل الجماعي وكل المزايا."));
+    });
+    bindCodeForm("batchCode");
+    return;
+  }
+  var urls = extractUrls(state.batchInput);
+  pane.innerHTML =
+    '<label class="field-label" for="batchUrls" style="margin-top:0">' + esc(t("روابط الفيديوهات")) +
+    '<span class="detected">' + esc(t("{count} من 10 روابط", { count: Math.min(urls.length, 10) })) + "</span></label>" +
+    '<textarea id="batchUrls" class="batch-input" dir="ltr" rows="5" spellcheck="false" placeholder="' +
+      "https://www.tiktok.com/@user/video/…\nhttps://www.facebook.com/reel/…\nhttps://www.snapchat.com/…" + '">' +
+      esc(state.batchInput) + "</textarea>" +
+    '<p class="hint">' + esc(t("رابط بكل سطر، من أي منصة، حتى 10 روابط. تتجهز كلها دفعة وحدة بأولوية معالجة للمشتركين.")) + "</p>" +
+    '<div class="row-btns">' +
+      '<button type="button" class="soft-btn" id="pasteBatchBtn">' + icon("paste", 18) + esc(t("لصق الروابط")) + "</button>" +
+      (state.batchInput ? '<button type="button" class="soft-btn dim" id="clearBatchBtn">' + icon("eraser", 18) + esc(t("مسح")) + "</button>" : "") +
+    "</div>" +
+    '<button type="button" class="primary-btn" id="submitBatchBtn"' + (state.batchResolving ? " disabled" : "") + ">" +
+      (state.batchResolving
+        ? icon("loader", 24, "spin") + esc(t("جاري تجهيز {count} فيديو…", { count: Math.min(urls.length, 10) }))
+        : icon("layers", 24) + esc(t("جهّز الكل دفعة وحدة"))) + "</button>" +
+    (state.batchNotice ? '<p class="notice" role="status">' + esc(state.batchNotice) + "</p>" : "");
+  var textarea = $("batchUrls");
+  textarea.addEventListener("input", function () {
+    state.batchInput = textarea.value;
+    var count = Math.min(extractUrls(state.batchInput).length, 10);
+    var badge = pane.querySelector(".detected");
+    if (badge) badge.textContent = t("{count} من 10 روابط", { count: count });
+  });
+  $("pasteBatchBtn").addEventListener("click", pasteBatch);
+  var clearBtn = $("clearBatchBtn");
+  if (clearBtn) clearBtn.addEventListener("click", function () {
+    state.batchInput = ""; state.batchResults = null; state.batchNotice = "";
+    renderDynamic();
+  });
+  $("submitBatchBtn").addEventListener("click", submitBatch);
+}
+function renderLangButton() {
+  var meta = langMeta(state.lang);
+  $("langBtn").innerHTML = (state.translating ? icon("loader", 17, "spin") : icon("globe", 17)) +
+    "<span>" + esc(meta.native) + "</span>";
+  $("langBtn").setAttribute("aria-label", t("لغة الواجهة"));
+  var status = $("langStatus");
+  if (state.translating) {
+    status.hidden = false; status.className = "lang-status";
+    status.textContent = t("جارٍ ترجمة الواجهة إلى لغتك…");
+  } else if (state.translateError) {
+    status.hidden = false; status.className = "lang-status err";
+    status.textContent = t("تعذّرت الترجمة الآن — تُعرض الإنجليزية مؤقتًا");
+  } else status.hidden = true;
+}
+function renderStatic() {
+  document.querySelectorAll("[data-t]").forEach(function (el) {
+    el.textContent = t(el.getAttribute("data-t"));
+  });
+  document.querySelectorAll("[data-icon]").forEach(function (el) {
+    el.innerHTML = icon(el.getAttribute("data-icon"), Number(el.getAttribute("data-icon-size") || 20));
+  });
+  $("stepsSection").setAttribute("aria-label", t("طريقة الاستخدام"));
+  $("premium").setAttribute("aria-label", t("Premium والربح"));
+  $("historySection").setAttribute("aria-label", t("سجل الفيديوهات"));
+  $("faqSection").setAttribute("aria-label", t("أسئلة شائعة"));
+  $("socialFb").innerHTML = icon("facebook", 19) + esc(t("فيسبوك"));
+  $("socialYt").innerHTML = icon("youtube", 19) + esc(t("يوتيوب"));
+  $("socialWa").innerHTML = icon("message", 19) + esc(t("قناة واتساب"));
+}
+function renderDynamic() {
+  renderConsole(); renderResult(); renderBatchResults(); renderAdSlot(); renderHistory();
+}
+function renderAll() {
+  var meta = langMeta(state.lang);
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
+  document.title = t("منزّل الفيديوهات");
+  renderStatic(); renderLangButton(); renderSteps(); renderPremium(); renderFaq(); renderDynamic();
+}
+function setLanguage(code) {
+  state.lang = code;
+  sessionSet(LANG_KEY, code);
+  state.translateError = false;
+  renderAll();
+  ensureDict(code).then(renderAll);
+}
+function openLanguagePicker() {
+  var slot = $("modalSlot");
+  var render = function (query) {
+    var q = String(query || "").trim().toLowerCase();
+    var filtered = LANGUAGES.filter(function (l) {
+      return !q || l.native.toLowerCase().indexOf(q) !== -1 ||
+        l.english.toLowerCase().indexOf(q) !== -1 || l.code.indexOf(q) !== -1;
+    });
+    slot.innerHTML =
+      '<div class="modal-backdrop" id="langBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-label="' +
+        esc(t("اختر لغتك")) + '">' +
+      '<div class="modal-head"><div><h2>' + icon("globe", 24) + esc(t("اختر لغتك")) + "</h2>" +
+      "<p>" + esc(t("كل شيء بلغتك — اختر من أكثر من 40 لغة")) + "</p></div>" +
+      '<button type="button" class="modal-close" id="langClose" aria-label="' + esc(t("إغلاق")) + '">' +
+        icon("x", 18) + "</button></div>" +
+      '<label class="lang-search-wrap"><span class="sr-only">' + esc(t("ابحث عن لغة…")) + "</span>" +
+        icon("search", 18) +
+        '<input id="langSearch" class="lang-search" type="search" placeholder="' + esc(t("ابحث عن لغة…")) +
+        '" value="' + esc(query || "") + '" /></label>' +
+      '<div class="lang-grid">' + filtered.map(function (l) {
+        var active = l.code === state.lang;
+        return '<button type="button" class="lang-option" data-lang="' + l.code + '" aria-pressed="' +
+          (active ? "true" : "false") + '"><span style="min-width:0"><span class="native">' +
+          esc(l.native) + '</span><span class="english">' + esc(l.english) + "</span></span>" +
+          (active ? icon("check", 18) : "") + "</button>";
+      }).join("") + "</div>" +
+      (filtered.length ? "" : '<p class="lang-empty">' + esc(t("لا توجد لغة بهذا الاسم")) + "</p>") +
+      "</div></div>";
+    $("langBackdrop").addEventListener("click", function (event) {
+      if (event.target === $("langBackdrop")) slot.innerHTML = "";
+    });
+    $("langClose").addEventListener("click", function () { slot.innerHTML = ""; });
+    var search = $("langSearch");
+    search.addEventListener("input", function () {
+      var value = search.value, pos = search.selectionStart;
+      render(value);
+      var next = $("langSearch");
+      next.focus();
+      try { next.setSelectionRange(pos, pos); } catch (e) {}
+    });
+    slot.querySelectorAll("[data-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        slot.innerHTML = "";
+        setLanguage(btn.getAttribute("data-lang"));
+      });
+    });
+  };
+  render("");
+}
+
+/* ---------------- actions ---------------- */
+function submitSingle() {
+  var value = $("videoUrl").value.trim();
+  if (!value) { setNotice(t("الصق رابط الفيديو أولًا، ثم اضغط «جهّز التنزيل».")); return; }
+  state.notice = ""; state.result = null; state.resolving = true;
+  renderDynamic();
+  resolveOne(value).then(function (result) {
+    state.resolving = false;
+    state.result = result;
+    if (result.ok) {
+      rememberHistory(result);
+      state.notice = "";
+    } else {
+      state.notice = t(result.errorKey, result.errorVars || undefined);
+    }
+    renderDynamic();
+    if (result.ok) {
+      var card = $("resultCard");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+}
+function submitBatch() {
+  if (!state.isPremium) {
+    goPremium(t("التنزيل الجماعي للمشتركين Premium. اشترك أو فعّل كودك هنا."));
+    return;
+  }
+  var urls = extractUrls(state.batchInput);
+  if (!urls.length) {
+    state.batchNotice = t("الصق روابط الفيديوهات أولًا، كل رابط بسطر، حتى 10 روابط.");
+    renderBatchPane(); return;
+  }
+  var batch = urls.slice(0, 10);
+  state.batchNotice = urls.length > 10
+    ? t("لقينا {count} رابط، بنجهّز أول 10 بس (الحد الأقصى للدفعة).", { count: urls.length }) : "";
+  state.batchResults = null; state.batchResolving = true;
+  renderDynamic();
+  var results = new Array(batch.length);
+  var chain = Promise.resolve();
+  for (var i = 0; i < batch.length; i += 3) {
+    (function (start) {
+      chain = chain.then(function () {
+        return Promise.all(batch.slice(start, start + 3).map(function (u, j) {
+          return resolveOne(u).then(function (r) { results[start + j] = r; });
+        }));
+      });
+    })(i);
+  }
+  chain.then(function () {
+    state.batchResolving = false;
+    state.batchResults = results;
+    results.forEach(function (r) { if (r && r.ok) rememberHistory(r); });
+    var okCount = results.filter(function (r) { return r && r.ok; }).length;
+    state.batchNotice = okCount === results.length
+      ? t("جهّزنا {count} فيديو ✅ اختر جودة كل واحد ونزّله، أو نزّل الكل بأعلى جودة.", { count: okCount })
+      : t("جهّزنا {ok} من {total}. الباقي موضّح سببه تحت كل رابط.", { ok: okCount, total: results.length });
+    renderDynamic();
+    var section = $("batchResults");
+    if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+function pasteSingle() {
+  if (!navigator.clipboard || !navigator.clipboard.readText) {
+    setNotice(t("المتصفح منع اللصق التلقائي. الصق الرابط يدويًا بالضغط المطوّل داخل الخانة."));
+    return;
+  }
+  navigator.clipboard.readText().then(function (text) {
+    if (text && text.trim()) {
+      $("videoUrl").value = text.trim();
+      state.notice = ""; renderConsole();
+    } else setNotice(t("الحافظة فاضية. انسخ رابط الفيديو أولًا ثم اضغط لصق."));
+  }).catch(function () {
+    setNotice(t("المتصفح منع اللصق التلقائي. الصق الرابط يدويًا بالضغط المطوّل داخل الخانة."));
+  });
+}
+function pasteBatch() {
+  if (!navigator.clipboard || !navigator.clipboard.readText) {
+    state.batchNotice = t("المتصفح منع اللصق التلقائي. الصق الروابط يدويًا داخل الخانة.");
+    renderBatchPane(); return;
+  }
+  navigator.clipboard.readText().then(function (text) {
+    if (text && text.trim()) {
+      state.batchInput = text.trim(); state.batchNotice = "";
+    } else {
+      state.batchNotice = t("الحافظة فاضية. انسخ الروابط أولًا ثم اضغط لصق.");
+    }
+    renderBatchPane();
+  }).catch(function () {
+    state.batchNotice = t("المتصفح منع اللصق التلقائي. الصق الروابط يدويًا داخل الخانة.");
+    renderBatchPane();
+  });
+}
+
+/* ---------------- init ---------------- */
+state.lang = detectLanguage();
+state.isPremium = sessionGet(PREMIUM_KEY) === "1";
+$("langBtn").addEventListener("click", openLanguagePicker);
+$("modeSingle").addEventListener("click", function () { state.mode = "single"; renderConsole(); });
+$("modeBatch").addEventListener("click", function () { state.mode = "batch"; renderConsole(); });
+$("videoUrl").addEventListener("input", renderConsole);
+$("videoUrl").addEventListener("keydown", function (event) {
+  if (event.key === "Enter") submitSingle();
+});
+$("clearUrl").addEventListener("click", function () {
+  $("videoUrl").value = ""; state.result = null; state.notice = "";
+  renderDynamic();
+});
+$("pasteUrl").addEventListener("click", pasteSingle);
+$("submitBtn").addEventListener("click", submitSingle);
+renderAll();
+ensureDict(state.lang).then(renderAll);
+</script>
+</body>
+</html>
