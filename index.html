@@ -1054,7 +1054,55 @@ function facebookQualityScore(u) {
   var m = u.match(/[?&]bitrate=(\d+)/);
   return tagScore + Math.min(m ? Number(m[1]) : 0, 900000);
 }
+function resolveFacebookApi(target) {
+  var api = "https://api.siputzx.my.id/api/d/facebook?url=" + encodeURIComponent(target);
+  return fetchWithTimeout(api, {}, 30000).then(function (res) {
+    if (!res.ok) throw new Error("fb api http " + res.status);
+    return res.json();
+  }).then(function (json) {
+    if (!json || json.status !== true || !json.data) throw new Error("fb api bad");
+    var d = json.data;
+    var list = (d.downloads || []).filter(function (x) { return x && x.url && x.type !== "audio"; });
+    if (!list.length) throw new Error("fb api empty");
+    list.sort(function (a, b) { return (parseInt(b.quality) || 0) - (parseInt(a.quality) || 0); });
+    var dur = null;
+    var dm = String(d.duration || "").match(/^(\d+):(\d+)$/);
+    if (dm) dur = Number(dm[1]) * 60 + Number(dm[2]);
+    return { title: d.title || "", thumbnailUrl: d.thumbnail || "", durationSec: dur,
+      formats: list.slice(0, 3).map(function (x, i) {
+        var q = String(x.quality || "").replace(/\s*\(.*\)\s*/g, "");
+        return { id: "fb-" + i, kind: "video", url: x.url, sizeBytes: null,
+          labelKey: q ? "جودة {tag}" : i === 0 ? "أعلى جودة متاحة" : "جودة أخف — حجم أصغر",
+          labelVars: q ? { tag: q + (/720|1080/.test(q) ? " HD" : "") } : null,
+          noteKey: i === 0 ? "أفضل جودة يعطيها فيسبوك لهذا الفيديو" : "" };
+      }) };
+  });
+}
 function resolveFacebook(url) {
+  var original = url.toString();
+  return resolveFacebookApi(original).then(function (api) {
+    var meta = fetchPageHtml(original).then(function (html) {
+      return { title: metaContent(html, "og:title") || "",
+        thumb: metaContent(html, "og:image") || "",
+        desc: metaContent(html, "og:description") || "" };
+    }).catch(function () { return null; });
+    var timeout = new Promise(function (res) { setTimeout(function () { res(null); }, 9000); });
+    return Promise.race([meta, timeout]).then(function (m) {
+      var rawTitle = m && m.title ? m.title.replace(/\s*\|\s*Facebook\s*$/i, "") : "";
+      var apiTitle = api.title && api.title !== "Facebook Video" ? api.title : "";
+      return { platform: "facebook",
+        title: cleanTitle(rawTitle.replace(/\|\s*[^|]*$/, "") || apiTitle, t("فيديو فيسبوك")),
+        author: "", description: cleanDescription(m && m.desc ? m.desc : apiTitle),
+        thumbnailUrl: api.thumbnailUrl || (m ? m.thumb : "") || "",
+        durationSec: api.durationSec, sourceUrl: original,
+        formats: api.formats };
+    });
+  }).catch(function () {
+    return resolveFacebookScrape(url);
+  });
+}
+function resolveFacebookScrape(url) {
+
   var original = url.toString();
   var normalized = original
     .replace("://m.facebook.com", "://www.facebook.com")
